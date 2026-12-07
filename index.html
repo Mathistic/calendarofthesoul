@@ -312,7 +312,7 @@ const mirrorOf=n=>53-n;
 const main=document.getElementById('main');
 const cache={};
 let hemi='south',lang='en',picked=null,ringDay=null;
-try{hemi=localStorage.getItem('astro-hemi')||'south';lang=localStorage.getItem('soul-lang')||'en'}catch(e){}
+try{hemi=localStorage.getItem('astro-hemi')||'south';lang=localStorage.getItem('soul-lang')||'en';if(lang!=='de')lang='en'}catch(e){}
 
 const pad=n=>String(n).padStart(2,'0');
 const iso=d=>d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());
@@ -709,7 +709,7 @@ async function showDay(date){
         <div class="skyline" id="skyline"></div>
         ${ev?`<div class="festival">${ev}</div>`:''}
         <div class="verse"><div class="pair${lang==='both'?' both':''}" id="verse">${verseHTML(soul,day.verse,lang,true)}</div>
-          <div class="lang" role="group" aria-label="Language"><button data-l="en">English</button><button data-l="de">Deutsch</button><button data-l="both">Both</button></div>
+          <div class="lang" role="group" aria-label="Language"><button data-l="en">English</button><button data-l="de">Deutsch</button></div>
           <p class="src">Rudolf Steiner, GA 40 (1912). German original; literal English by this project. <a href="https://rsarchive.org/COTS/" target="_blank" rel="noopener">Published translations</a></p></div>
         <div id="practice"></div>
         ${weekHTML(date)}
