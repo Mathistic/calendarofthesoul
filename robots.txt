@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://mathistic.github.io/astro-calendar/sitemap.xml
