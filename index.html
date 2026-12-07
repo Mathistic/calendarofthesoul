@@ -231,6 +231,26 @@ tbody tr:nth-child(even){background:var(--box)}
 .practice .jr{border-top:0;padding-top:0;margin:6px 0 16px}
 .btnlab span{display:inline-block;font-size:14px;border:1px solid var(--sky);border-radius:999px;padding:7px 16px;cursor:pointer}
 .jrow #jexp{font:inherit;font-size:14px;border:1px solid var(--sky);background:var(--bg);color:var(--ink);border-radius:999px;padding:7px 16px;min-height:38px;cursor:pointer}
+.mgrid{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;margin:14px 0 18px;text-align:center}
+.mgrid .wd{font-size:12px;letter-spacing:.1em;color:var(--mute)}
+.mgrid a{display:block;padding:8px 0;border-radius:10px;text-decoration:none;color:var(--ink);background:var(--box);min-height:20px}
+.mgrid a.on{box-shadow:inset 0 0 0 2px var(--sky)}
+.mgrid a.fest{background:var(--lem);box-shadow:inset 0 -3px 0 var(--lemon)}
+details.mv{border-bottom:1px solid var(--rule);padding:8px 0}
+details.mv summary{cursor:pointer;padding:6px 0;min-height:32px}
+details.mv summary em{color:var(--mute)}
+details.mv .med,.mood .med{font-size:17px;line-height:1.55;margin:8px 0}
+details.mv .med span,.mood .med span{display:block}
+.mood{margin:0 0 14px}
+.ycards{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px}
+.ycard{border-radius:14px;padding:14px 16px;color:#2A2825}
+.ycard h3{font-weight:400;font-size:24px;margin:2px 0 6px}
+.ycard .lab,.ycard .src,.ycard cite{color:#5d5850}
+.ycard a{color:#1b6f91}
+blockquote.sq{background:none;border-radius:0;margin:8px 0;padding:6px 0 6px 12px;border-left:3px solid var(--lemon);font-size:15px;line-height:1.5}
+blockquote.sq p{margin:0}blockquote.sq cite{display:block;font-style:normal;font-size:12px;color:var(--mute);margin-top:2px}
+.ymonths{display:flex;flex-wrap:wrap;gap:8px}
+.garden{margin-top:28px;padding-top:14px;border-top:1px solid var(--rule);font-size:14px;color:var(--mute)}
 </style>
 
 <header>
@@ -661,7 +681,7 @@ function practiceHTML(soul,day,now){
     <div class="wk1"><p class="lab">${esc(w.day||'Today')} · weekday exercise</p>
       <h3>${w.title||esc(w.text||'')}</h3>${w.title&&w.text?`<p>${w.text}${w.trains?' <em>('+w.trains+')</em>':''}</p>`:''}${sq('weekday')}</div>
     ${part('morning','Morning',it('Carry one line into the day',v?`<strong>${esc((lang==='de'?v.de:v.en).slice(-1)[0])}</strong>`:'')+it('Thinking',p.thinking,'thinking')+
-      it(`Exercise of the month · ${esc(mo.n||'')}`,mo.title?`<strong>${mo.title}.</strong> ${mo.text}`:mo.text,'month'))}
+      it(`Exercise of the month · ${esc(mo.n||'')}`,(mo.title?`<strong>${mo.title}.</strong> ${mo.text}`:mo.text)+` <a href="#month/${day.date.slice(0,7)}">This month →</a>`,'month'))}
     ${part('day','Day',it('Feeling',p.feeling,'feeling')+it('Willing',p.willing,'willing')+it('Nature',p.nature,'nature'))}
     ${part('evening','From 6 pm',it('Evening review',p.review,'review')+journalBox()+
       (m?`<div class="it"><p class="lab">Tonight's meditation · ${esc(m.title)}</p>${med}<p class="src"><a href="#meditations/${p.meditation.toLowerCase()}">All weekday meditations</a> · the day begins at 6 pm</p></div>`:''))}
@@ -747,31 +767,90 @@ async function showDay(date){
   scrollTo(0,0);
 }
 
+const BIO='https://mathistic.github.io/biodynamic-calendar/';
+const gardenLine=()=>`<p class="garden">Sowing, planting and the Moon's days for the garden are in the <a href="${BIO}" target="_blank" rel="noopener">Biodynamic Calendar</a>.</p>`;
+const sunIn=d=>{const s=d.sections.find(x=>x.label.startsWith('Sky'));const m=s&&s.html.match(/Sun in <strong>([^<]+)/);const n=m?m[1].trim():'';return n==='Ophiuchus'?'Scorpio':n};
+const dm=s=>{const d=parse(s);return d.getDate()+' '+MONTHS[d.getMonth()].slice(0,3)};
+const linesOf=(a)=>a.map(l=>`<span>${esc(l)}</span>`).join('');
+async function journalFor(prefix){try{const st=await journalStore();return {st,all:(await st.all()).filter(x=>x.text&&x.date.startsWith(prefix)).sort((a,b)=>a.date.localeCompare(b.date))}}catch(e){return null}}
 async function showMonth(ym){
-  const data=await monthData(ym);
+  const [data,soul,moods]=await Promise.all([monthData(ym),get('soul'),get('moods')]);
   const [y,m]=ym.split('-').map(Number);
   const prev=m===1?`${y-1}-12`:`${y}-${pad(m-1)}`,next=m===12?`${y+1}-01`:`${y}-${pad(m+1)}`;
   const can=s=>s>=FIRST.slice(0,7)&&s<=LAST.slice(0,7);
-  main.innerHTML=`<div class="wrap">
+  const days=data.days,t=today(),mo=(days[0].people||{}).month||{};
+  // calendar grid
+  const lead=parse(days[0].date).getDay();
+  const cells=Array(lead).fill('<span></span>').concat(days.map(d=>{const fest=d.sections.some(x=>x.panel==='events');
+    return `<a href="#day/${d.date}" class="${d.date===t?'on':''}${fest?' fest':''}" aria-label="${longDate(d.date)}">${parse(d.date).getDate()}</a>`}));
+  // verses of the month
+  const vs=[];days.forEach(d=>{const n=+d.verse;const last=vs[vs.length-1];if(last&&last.n===n)last.to=d.date;else vs.push({n,from:d.date,to:d.date})});
+  const cur=days.find(d=>d.date===t);
+  const verseBlock=vs.map(v=>{const V=soul.verses[v.n]||{en:[],de:[]};const L=lang==='de'?V.de:V.en;const open=cur?+cur.verse===v.n:v===vs[0];
+    return `<details class="mv"${open?' open':''}><summary><b>Week ${v.n}</b> · ${dm(v.from)}–${dm(v.to)} · <em>${esc(L[0]||'')}</em></summary>
+      <p class="med">${linesOf(L)}</p><p class="src">Mirror: week ${53-v.n} · ${esc(seasonOf(v.n)?.k||'')}</p></details>`}).join('');
+  // Twelve Moods for the Sun's constellation(s)
+  const ss=[];days.forEach(d=>{const n=sunIn(d);if(!n)return;const last=ss[ss.length-1];if(last&&last.n===n)last.to=d.date;else ss.push({n,from:d.date,to:d.date})});
+  const moodBlock=ss.map(x=>{const M=moods[x.n];if(!M)return '';return `<div class="mood"><p class="lab">Sun in ${esc(x.n)} (${esc(M.de_name)}) · ${dm(x.from)}–${dm(x.to)}</p><p class="med">${linesOf(lang==='de'?M.de:M.en)}</p></div>`}).join('');
+  const fests=days.flatMap(d=>d.sections.filter(x=>x.panel==='events').map(x=>`<div class="festival"><p class="lab"><a href="#day/${d.date}">${longDate(d.date)}</a></p>${x.html}</div>`)).join('');
+  main.innerHTML=`<div class="wrap"><div class="doc">
     <div class="stripnav">${can(prev)?`<a class="btn" href="#month/${prev}">‹ ${MONTHS[parse(prev+'-01').getMonth()]}</a>`:'<span></span>'}
     ${can(next)?`<a class="btn" href="#month/${next}">${MONTHS[parse(next+'-01').getMonth()]} ›</a>`:'<span></span>'}</div>
-    <h1>${MONTHS[m-1]} ${y}</h1>
-    <div class="intro">${data.intro.map(p=>`<p>${p}</p>`).join('')}</div>
-    <ul class="mlist">${data.days.map(d=>{const dt=parse(d.date);
-      return `<li><a href="#day/${d.date}" class="${d.status==='avoid'?'avoid':''}"><span class="d">${dt.getDate()}<small>${WD[dt.getDay()]}</small></span>
-      <span class="t">${swatches(d.types)} ${typeText(d.types)}</span>
-      <span class="m">Verse ${esc(d.verse)} · Moon ${d.moon==='up'?'↗':'↘'} ${esc(d.moonIn)} · ${esc(d.planet)}</span>
-      <span class="x">${esc(d.key||'')}${d.status==='avoid'?' avoid':''}</span></a></li>`}).join('')}</ul>
-    <p class="tz">${tzNote(ym+'-15')} ⭐ favourable aspect · ⛔ unfavourable times · 🌑🌕 new and full Moon.</p></div>`;
+    <h1>${MONTHS[m-1]} ${y}</h1><p class="lede">${hemi==='south'?'Southern':'Northern'} Hemisphere · ${esc((days[0].season||{}).season||'')}</p>
+    <div class="mgrid" aria-label="Days of the month">${WD.map(w=>`<span class="wd">${w[0]}</span>`).join('')}${cells.join('')}</div>
+    <section class="practice"><h2 style="margin-top:0">The month's practice</h2>
+      <div class="wk1"><p class="lab">Exercise ${esc(mo.n||'')} of six · GA 245</p><h3>${mo.title||''}</h3><p>${mo.text||''}</p></div>
+      <p class="src">Steiner's six exercises are practised one at a time, each for about a month, and then together. <a href="#sources">Steiner's words</a></p></section>
+    <h2>The verses of the month</h2>${verseBlock}
+    <p class="src">Rudolf Steiner, <em>Calendar of the Soul</em> (GA 40). Tap a week to open its verse.</p>
+    <h2>The mood of the Sun · Twelve Moods</h2>${moodBlock}
+    <p class="src">Rudolf Steiner, <em>Zwölf Stimmungen</em> (1915, GA 40): one verse for each sign of the zodiac. Shown for the constellation the Sun is in; reading them with the Sun this way is a custom, not Steiner's instruction. German original; literal English by this project.</p>
+    ${fests?`<h2>Festivals</h2>${fests}`:''}
+    <h2>My month</h2><div id="mj"><p class="src">Loading…</p></div>
+    ${gardenLine()}</div></div>`;
   scrollTo(0,0);
+  const j=await journalFor(ym),el=document.getElementById('mj');if(!el)return;
+  if(!j){el.innerHTML='<p class="src">Journal not available right now.</p>';return}
+  el.innerHTML=j.all.length?'<ul class="jlist"></ul><p class="src"><a href="#journal">My journal</a></p>':'<p class="src">No evening lines this month yet. Add one in Today → From 6 pm.</p>';
+  const ul=el.querySelector('ul');j.all.forEach(x=>{const li=document.createElement('li'),a=document.createElement('a'),p=document.createElement('div');a.href='#day/'+x.date;a.className='dt';a.textContent=longDate(x.date);p.textContent=x.text;li.append(a,p);ul&&ul.append(li)});
 }
+const GA229='https://rsarchive.org/Lectures/GA229/English/RSP1968/';
+const YEAR_SEASONS={
+ north:[{k:'Gabriel',s:'winter',d:'Christmas to Easter',f:'Christmas',q:'“Gabriel is then the cosmic Angel; Gabriel up above, with his mild and loving look and his gesture of benediction, weaving his garment of snow in the clouds of winter.”',c:'GA 229, 13 Oct 1923',u:GA229+'19231013p01.html'},
+  {k:'Raphael',s:'spring',d:'Easter to St John’s (24 Jun)',f:'Easter',q:'“I had to show you how the Easter Imagination is completed through the teaching that Raphael, the great cosmic physician, can give to mankind.”',c:'GA 229, 13 Oct 1923',u:GA229+'19231013p01.html'},
+  {k:'Uriel',s:'summer',d:'St John’s to Michaelmas (29 Sep)',f:'St John’s',q:'“how at St. John\'s tide, Uriel hovers in the heights, weaving his body out of golden light in the golden radiance of the Sun”',c:'GA 229, 13 Oct 1923',u:GA229+'19231013p01.html'},
+  {k:'Michael',s:'autumn',d:'Michaelmas to Christmas',f:'Michaelmas',q:'“He must learn to keep the Michael Festival by making it a festival for the conquest of anxiety and fear; a festival of inner strength and initiative; a festival for the commemoration of selfless self-consciousness.”',c:'GA 229, 5 Oct 1923',u:GA229+'19231005p01.html'}]};
+YEAR_SEASONS.south=[['Uriel','summer','24 Dec to 28 Mar'],['Michael','autumn','29 Mar to 23 Jun'],['Gabriel','winter','24 Jun to 22 Sep'],['Raphael','spring','23 Sep to 23 Dec']]
+  .map(([k,se,d])=>({...YEAR_SEASONS.north.find(x=>x.k===k),s:se,d}));
 async function showYear(y){
-  const data=await get(hemi+'-'+y);
-  const other=y==='2026'?'2027':'2026';
-  main.innerHTML=`<div class="wrap"><div class="stripnav"><span></span><a class="btn" href="#year/${other}">${other} ›</a></div>
-    <h1>${y} at a glance</h1><p class="lede">${hemi==='south'?'Southern':'Northern'} Hemisphere. Tap a date to open its day.</p>
-    <div class="doc">${data.html}</div></div>`;
+  const data=await get(hemi+'-'+y);const other=y==='2026'?'2027':'2026';const S=hemi==='south';
+  const cards=YEAR_SEASONS[hemi].map(x=>`<div class="ycard" style="background:${(SEASONS.find(s=>s.k===x.k)||{}).sw}"><p class="lab">${esc(x.s)} · ${esc(x.d)}</p><h3>${esc(x.k)}</h3>
+    <blockquote class="sq"><p>${x.q}</p><cite>${x.c} · <a href="${x.u}" target="_blank" rel="noopener">source</a></cite></blockquote>
+    ${S?`<p class="src">In the south the season, not the calendar date, sets the archangel; the ${esc(x.f)} festival itself falls in the opposite season.</p>`:''}</div>`).join('');
+  main.innerHTML=`<div class="wrap"><div class="doc">
+    <div class="stripnav"><span></span><a class="btn" href="#year/${other}">${other} ›</a></div>
+    <h1>The year of the soul ${y}</h1><p class="lede">${S?'Southern':'Northern'} Hemisphere. The year as a breathing of the Earth, its four archangels, and the Holy Nights.</p>
+    <h2>The Earth breathes</h2>
+    <p>Steiner describes the year as the Earth breathing: out in spring and summer, in during autumn and winter. The breath is of forces, not air.</p>
+    <blockquote class="sq"><p>“At the end of December the Earth has fully in-breathed and is holding in herself the forces of which I just spoke.”</p><cite>GA 223, Dornach, 31 Mar 1923 · <a href="https://rsarchive.org/Lectures/GA223/English/AP1984/19230331p01.html" target="_blank" rel="noopener">source</a></cite></blockquote>
+    <blockquote class="sq"><p>“It is St. John's Day—Mid-summer. … The Earth has fully out-breathed.”</p><cite>GA 223, Dornach, 31 Mar 1923 · <a href="https://rsarchive.org/Lectures/GA223/English/AP1984/19230331p01.html" target="_blank" rel="noopener">source</a></cite></blockquote>
+    <p class="src">${S?'In the south the breath runs half a year on: fully in-breathed around late June, fully out-breathed around late December.':'Steiner spoke from the northern hemisphere.'}</p>
+    <h2>The four archangels of the year</h2><div class="ycards">${cards}</div>
+    <h2>The Holy Nights · 24 Dec – 6 Jan</h2>
+    <div class="practice"><p>The thirteen nights from Christmas to Epiphany. Steiner retold the Norse legend of Olaf Åsteson, who slept through these nights and woke with a vision.</p>
+    <blockquote class="sq"><p>“It is called the time of the thirteen days.”</p><cite>GA 158, Berlin, 7 Jan 1913 · <a href="https://rsarchive.org/Lectures/GA158/English/SOL/19130107p01.html" target="_blank" rel="noopener">source</a></cite></blockquote>
+    <blockquote class="sq"><p>“But insofar as the external world can still exert an influence, the time between Christmas and New Year's is the most important.”</p><cite>GA 158, Berlin, 7 Jan 1913 · <a href="https://rsarchive.org/Lectures/GA158/English/SOL/19130107p01.html" target="_blank" rel="noopener">source</a></cite></blockquote>
+    <p><strong>Practice:</strong> write one line in your journal each of these nights. Many people read each night as a seed for one month of the coming year (a later custom, not Steiner's words).</p>
+    ${S?'<p class="src">Steiner speaks of the northern winter, when the spirit of the Earth is awake. In the south these nights fall at midsummer.</p>':''}</div>
+    <h2>The months</h2><div class="ymonths">${MONTHS.map((n,i)=>`<a class="btn" href="#month/${y}-${pad(i+1)}">${n}</a>`).join('')}</div>
+    <h2>My year</h2><div id="yj"><p class="src">Loading…</p></div>
+    <details class="more"><summary>The sky of the year</summary><div class="doc">${data.html}</div></details>
+    ${gardenLine()}</div></div>`;
   scrollTo(0,0);
+  const j=await journalFor(y),el=document.getElementById('yj');if(!el)return;
+  if(!j||!j.all.length){el.innerHTML='<p class="src">'+(j?'No evening lines this year yet.':'Journal not available right now.')+'</p>';return}
+  const c={};j.all.forEach(x=>{const k=x.date.slice(0,7);c[k]=(c[k]||0)+1});
+  el.innerHTML='<p>'+j.all.length+(j.all.length===1?' evening':' evenings')+' written.</p><div class="ymonths">'+Object.entries(c).map(([k,n])=>`<a class="btn" href="#month/${k}">${MONTHS[+k.slice(5)-1]} · ${n}</a>`).join('')+'</div>';
 }
 async function showPage(name,anchor){
   const data=await get('page-'+name);
