@@ -218,6 +218,7 @@ tbody tr:nth-child(even){background:var(--box)}
 .co.sky{background:var(--skyw);box-shadow:inset 4px 0 0 var(--sky)}.co.leaf{background:var(--leafw);box-shadow:inset 4px 0 0 var(--leaf)}.co.lem{background:var(--lem);box-shadow:inset 4px 0 0 var(--lemon)}
 .cos{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:0 12px}
 details.sw2{margin:6px 0 0;font-size:14px}details.sw2 summary{cursor:pointer;color:var(--sky);min-height:32px;padding:4px 0}
+.six{margin:8px 0 0;padding-left:20px;font-size:14px;line-height:1.45}.six li{margin:2px 0;color:var(--mute)}.six li.on{color:var(--ink)}.six li.on b{color:var(--sky)}
 .disc{font-size:12px;color:var(--mute);margin:6px 0 0}
 .practice{background:none;border-radius:0;padding:0;margin-top:8px}
 .practice .part{background:var(--bg);border:1px solid var(--rule)!important;border-radius:14px;padding:12px 16px 4px!important;margin:10px 0}
@@ -696,7 +697,7 @@ function practiceHTML(soul,day,now){
   return `<section class="practice" aria-labelledby="ptitle"><h2 id="ptitle" style="margin-top:0">Today's practice</h2>
     ${co('sky','✦',`${esc(w.day||'Today')} · weekday exercise`,`<h3>${w.title||esc(w.text||'')}</h3>${w.title&&w.text?`<p>${w.text}${w.trains?' <em>('+w.trains+')</em>':''}</p>`:''}${more(sq('weekday'))}`)}
     ${part('morning','☀','Morning',it('Carry one line into the day',v?`<strong>${esc((lang==='de'?v.de:v.en).slice(-1)[0])}</strong>`:'')+it('Thinking',p.thinking)+
-      it(`Exercise of the month · ${esc(mo.n||'')}`,(mo.title?`<strong>${mo.title}.</strong> ${mo.text}`:mo.text)+` <a href="#month/${day.date.slice(0,7)}">This month →</a>`),[...sq('thinking'),...sq('month')])}
+      it(`Exercise of the month · ${esc(mo.n||'')}`,(mo.title?`<strong>${mo.title}.</strong> ${mo.text}`:mo.text)+(+mo.n===6?' <em>(The five: control of thought, control of will, equanimity, positivity, open-mindedness.)</em>':'')+` <a href="#month/${day.date.slice(0,7)}">This month →</a>`),[...sq('thinking'),...sq('month')])}
     ${part('day','◐','Day',it('Feeling',p.feeling)+it('Willing',p.willing)+it('Nature',p.nature),[...sq('feeling'),...sq('willing'),...sq('nature')])}
     ${part('evening','☾','From 6 pm',it('Evening review',p.review)+journalBox()+
       (m?`<div class="it"><p class="lab">Tonight's meditation · ${esc(m.title)}</p>${med}<p class="src"><a href="#meditations/${p.meditation.toLowerCase()}">All weekday meditations</a> · the day begins at 6 pm</p></div>`:''),sq('review'))}
@@ -789,6 +790,7 @@ const sunIn=d=>{const s=d.sections.find(x=>x.label.startsWith('Sky'));const m=s&
 const dm=s=>{const d=parse(s);return d.getDate()+' '+MONTHS[d.getMonth()].slice(0,3)};
 const linesOf=(a)=>a.map(l=>`<span>${esc(l)}</span>`).join('');
 async function journalFor(prefix){try{const st=await journalStore();return {st,all:(await st.all()).filter(x=>x.text&&x.date.startsWith(prefix)).sort((a,b)=>a.date.localeCompare(b.date))}}catch(e){return null}}
+const SIX=[['Control of thought','hold one simple thought calmly for a few minutes'],['Control of will','do one small chosen action at a set time each day'],['Equanimity','stay steady in joy and sorrow'],['Positivity','look for the good, even in what seems bad'],['Open-mindedness','meet new things without “that can’t be”'],['Harmony','all five together, in turn or in pairs: equilibrium of soul']];
 async function showMonth(ym){
   const [data,soul,moods]=await Promise.all([monthData(ym),get('soul'),get('moods')]);
   const [y,m]=ym.split('-').map(Number);
@@ -813,7 +815,7 @@ async function showMonth(ym){
     <div class="stripnav">${can(prev)?`<a class="btn" href="#month/${prev}">‹ ${MONTHS[parse(prev+'-01').getMonth()]}</a>`:'<span></span>'}
     ${can(next)?`<a class="btn" href="#month/${next}">${MONTHS[parse(next+'-01').getMonth()]} ›</a>`:'<span></span>'}</div>
     <h1>${MONTHS[m-1]} ${y}</h1><p class="lede">${hemi==='south'?'Southern':'Northern'} Hemisphere · ${esc((days[0].season||{}).season||'')}</p>
-    <div class="cos">${co('sky','✦',`This month's practice · exercise ${esc(mo.n||'')} of six`,`<h3>${mo.title||''}</h3><p>${mo.text||''}</p><p class="disc">Practise one exercise for about a month, then all together (GA 245). <a href="#sources">Steiner's words</a></p>`)}
+    <div class="cos">${co('sky','✦',`This month's practice · exercise ${esc(mo.n||'')} of six`,`<h3>${mo.title||''}</h3><p>${mo.text||''}</p><ol class="six">${SIX.map((x,i)=>`<li${i+1==mo.n?' class="on"':''}><b>${x[0]}</b> · ${x[1]}</li>`).join('')}</ol><p class="disc">Practise one exercise for about a month, then all together (GA 245). <a href="#sources">Steiner's words</a></p>`)}
     ${co('leaf','♡',`Health this season · ${esc((days[0].season||{}).season||'')}`,`<p>${HEALTH[(days[0].season||{}).season]||''}</p><p class="disc">${DISC}</p>`)}</div>
     <h2>The days</h2>
     <div class="mgrid" aria-label="Days of the month">${WD.map(w=>`<span class="wd">${w[0]}</span>`).join('')}${cells.join('')}</div>
