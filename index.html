@@ -663,6 +663,7 @@ function lecGroups(html){const H=document.createElement('div');H.innerHTML=fixQ(
   return g}
 const STOP=new Set('about after again their there these those which while where would could should other being every never always first quietly really today tries without'.split(' '));
 const words=t=>new Set((t||'').toLowerCase().replace(/<[^>]+>/g,' ').match(/[a-z]{4,}/g)?.filter(w=>!STOP.has(w)).map(w=>w.replace(/(ing|ness|ed|s)$/,''))||[]);
+const RHYTHM=[{"q": "“Indeed, we humans would be unable to breathe the air around us if the sun were not there, if the rays of the sun did not make the air suitable for us to breathe.”", "c": "GA 354 The Evolution of the Earth and Man and the Influence of the Stars, Dornach, 9 Sep 1924", "u": "https://rsarchive.org/Lectures/GA354/English/RSP1987/19240909p01.html"}, {"q": "“Excessive spiritual work disturbs sleep just as excessive bodily work makes one sleep-sodden.”", "c": "GA 293 Study of Man, Stuttgart, 4 Sep 1919", "u": "https://rsarchive.org/Lectures/GA293/English/RSP1966/19190904a01.html"}, {"q": "“the teaching of right breathing, and to the teaching of the right rhythm in the alternation of sleeping and waking.”", "c": "GA 293 Study of Man, Stuttgart, 21 Aug 1919", "u": "https://rsarchive.org/Lectures/GA293/English/RSP1966/19190821a01.html"}, {"q": "“it is demanded of the student that he should have the will to lead a healthy life.”", "c": "GA 10 Knowledge of the Higher Worlds, Conditions of Esoteric Training (1909)", "u": "https://rsarchive.org/Books/GA010/English/RSPC1947/GA010_c04.html"}, {"q": "“He regulates his habits and the care of his health in such a way that a harmonious whole is the outcome.”", "c": "GA 10 Knowledge of the Higher Worlds, Some Results of Initiation (1909)", "u": "https://rsarchive.org/Books/GA010/English/RSPC1947/GA010_c05.html"}, {"q": "“Man has in accordance with the rhythmic activity of his heart, not only 72 years of life, but 72 pulse beats, and approximately 18 respirations—again the quarter—in the minute.”", "c": "GA 201 Man: Hieroglyph of the Universe, Dornach, 14 May 1920", "u": "https://rsarchive.org/Lectures/GA201/English/RSP1972/19200514p01.html"}, {"q": "“In all the periods specified above, we do not go by the clock but by our feeling.”", "c": "GA 245 Guidance in Esoteric Training, Main Exercise (1904–14)", "u": "https://rsarchive.org/Lectures/GA245/English/GuidEsot06.html"}, {"q": "“When we get out of bed on a fine summer day and look out the window, we are in quite a different humor than when a storm is raging. We don't notice that this feeling penetrates to the tips of our fingers.”", "c": "GA 354 The Evolution of the Earth and Man and the Influence of the Stars, Dornach, 13 Sep 1924", "u": "https://rsarchive.org/Lectures/GA354/English/RSP1987/19240913p01.html"}, {"q": "“If we consider the daily influence of the Sun, we find an inner activity of soul and spirit; if we consider the yearly influence of the Sun, then we find laws of growth belonging to the outer physical body.”", "c": "GA 323 Astronomy Course, Stuttgart, 3 Jan 1921", "u": "https://rsarchive.org/Lectures/GA323/English/LR81/19210103p01.html"}];
 function practiceHTML(soul,day,now){
   const p=day.people||{},w=p.weekday||{},mo=p.month||{},v=soul.verses[day.verse],m=soul.med[p.meditation];
   const lec=day.sections.find(s=>s.label.startsWith('From the lectures'));
@@ -685,7 +686,11 @@ function practiceHTML(soul,day,now){
     ${part('day','Day',it('Feeling',p.feeling,'feeling')+it('Willing',p.willing,'willing')+it('Nature',p.nature,'nature'))}
     ${part('evening','From 6 pm',it('Evening review',p.review,'review')+journalBox()+
       (m?`<div class="it"><p class="lab">Tonight's meditation · ${esc(m.title)}</p>${med}<p class="src"><a href="#meditations/${p.meditation.toLowerCase()}">All weekday meditations</a> · the day begins at 6 pm</p></div>`:''))}
-    ${p.wellbeing||extra.length?`<div class="note">${p.wellbeing?`<strong>Wellbeing.</strong> ${p.wellbeing}`:''}${sq('wellbeing')}${extra.map(q=>q.replace('<blockquote>','<blockquote class="sq">')).join('')}</div>`:''}
+    ${(()=>{const dt=parse(day.date),doy=Math.floor((dt-new Date(dt.getFullYear(),0,0))/864e5),r=RHYTHM[doy%RHYTHM.length];
+      return part('rhythm','Rhythm and health',(p.wellbeing?`<div class="it"><p>${p.wellbeing}</p>${sq('wellbeing')}</div>`:'')+
+        `<blockquote class="sq"><p>${esc(r.q)}</p><cite>${esc(r.c)} · <a href="${r.u}" target="_blank" rel="noopener">source</a></cite></blockquote>`+
+        `<p class="src">A way of living in Steiner's words, not medical advice.</p>`)})()}
+    ${extra.length?`<div class="note"><strong>More from Steiner.</strong>${extra.map(q=>q.replace('<blockquote>','<blockquote class="sq">')).join('')}</div>`:''}
   </section>`;
 }
 function elementsHTML(day){
@@ -909,5 +914,4 @@ addEventListener('hashchange',route);wireSearch();
 route();
 }
 </script>
-
 </html>
