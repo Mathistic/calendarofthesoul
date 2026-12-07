@@ -1,0 +1,832 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="description" content="Calendar of the Soul: this week's Rudolf Steiner verse, a daily practice, the sky and the garden. Southern and northern hemisphere.">
+<title>Astro Calendar</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday and quiet: a painted book of hours (watercolour template)
+   IDEA each day opens on the soul: this week's verse, one practice for morning, day and evening; sky and garden below
+   PICTURE a season-coloured painted horizon, and a watercolour ring of the 52 verses with this week's mirror
+   COLOUR white paper, ink #2A2825, sky #209DCC; season washes Raphael sap-green, Uriel lemon, Michael sienna, Gabriel sky
+   TYPE Figtree only: spaced capitals for labels, regular weight for verse and body
+   LAYOUT phone: horizon, strip, verse, today card, ring, sky and garden; iPad landscape and laptop: verse + card left, ring right */
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#1b1a18);--ink:light-dark(#2A2825,#ece8e0);--mute:light-dark(#7D7680,#a9a2ab);
+--sky:light-dark(#209DCC,#5cc0e6);--skyw:light-dark(#D5ECF6,#18384a);--rule:light-dark(#CFC6B0,#4a463d);
+--box:light-dark(#EFEEEC,#262421);--lem:light-dark(#FBF6DF,#2f2b1c);--lemon:#E0C33E;
+--root:light-dark(#B5652E,#d98a55);--rootw:light-dark(#F1DCCB,#4a2f1e);
+--leaf:light-dark(#3F7A2C,#7fb565);--leafw:light-dark(#DCE8D0,#24361d);
+--flower:light-dark(#B0841C,#d9ae4a);--flowerw:light-dark(#F7EDC0,#3d3417);
+--fruit:light-dark(#C2404F,#e2707d);--fruitw:light-dark(#F3D3D7,#4a1f25);
+--avoid:light-dark(#C2404F,#e2707d);
+--raph:#DCE8D0;--raphd:#3F7A2C;--uri:#F5E6C4;--urid:#B0841C;--mich:#F1DCCB;--michd:#B5652E;--gab:#D5ECF6;--gabd:#5E6B7A;
+--keyline:light-dark(#3F7A2C,#9ccc84)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Figtree,system-ui,sans-serif;overflow-x:clip}
+a{color:var(--sky)}
+.wrap{max-width:1240px;margin:0 auto;padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+body::before{content:"";position:fixed;top:0;left:0;right:0;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:30}
+header{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:var(--bg);border-bottom:1px solid var(--rule)}
+.bar{display:flex;align-items:center;gap:12px;flex-wrap:wrap;padding-block:10px}
+.brand{font-weight:500;letter-spacing:.18em;text-transform:uppercase;color:var(--sky);font-size:15px;text-decoration:none;margin-right:auto}
+.seg{display:inline-flex;border:1px solid var(--rule);border-radius:999px;overflow:hidden}
+.seg button{font:inherit;font-size:14px;border:0;background:none;color:var(--ink);padding:8px 14px;min-height:40px;cursor:pointer}
+.seg button[aria-pressed=true]{background:var(--box);font-weight:600}
+nav{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none;padding-bottom:8px}
+nav a{flex:none;text-decoration:none;color:var(--mute);font-size:13px;letter-spacing:.12em;text-transform:uppercase;padding:8px 10px;border-radius:999px}
+nav a.on{color:var(--ink);background:var(--box)}
+main{padding-block:0 64px}
+.horizon{display:block;width:100%;height:clamp(84px,14vw,140px);margin-bottom:8px}
+:root[data-theme=dark] .horizon{opacity:.55}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .horizon{opacity:.55}}
+.lab{font-size:13px;letter-spacing:.16em;text-transform:uppercase;color:var(--mute);margin:0}
+.lab b{color:var(--ink);font-weight:500}
+h1{font-weight:400;font-size:clamp(28px,5vw,44px);line-height:1.1;letter-spacing:.01em;margin:6px 0 6px}
+h1.sky{color:var(--sky)}
+h2{font-weight:400;font-size:13px;letter-spacing:.16em;text-transform:uppercase;color:var(--ink);margin:30px 0 12px;padding-bottom:6px;border-bottom:1px solid var(--rule);scroll-margin-top:130px}
+h3,h4{font-weight:500;font-size:18px;margin:24px 0 8px;scroll-margin-top:130px}
+.lede{color:var(--mute);margin:0 0 14px}
+.stripnav{display:flex;align-items:center;gap:8px;justify-content:space-between;padding-top:12px}
+.stripnav button,.btn{font:inherit;font-size:14px;border:1px solid var(--rule);background:var(--bg);color:var(--ink);border-radius:999px;min-height:40px;padding:6px 14px;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center}
+.strip{display:flex;gap:6px;overflow-x:auto;scroll-snap-type:x mandatory;padding:8px 2px 10px;scrollbar-width:thin}
+.chip{flex:none;scroll-snap-align:center;width:56px;border:1px solid var(--rule);border-radius:14px;padding:6px 0 8px;text-align:center;text-decoration:none;color:var(--ink);background:var(--bg);font-size:13px;line-height:1.25}
+.chip b{display:block;font-size:19px;font-weight:500}
+.chip small{display:block;color:var(--mute);font-size:13px}
+.chip.on{border-color:var(--sky);box-shadow:0 0 0 2px var(--sky) inset}
+.chip.avoid b{color:var(--avoid)}
+.sw{display:inline-block;width:14px;height:12px;border-radius:58% 42% 55% 45%/52% 60% 40% 48%;vertical-align:-1px;box-shadow:inset 0 0 0 1.5px color-mix(in srgb,currentColor 30%,transparent)}
+.sw.Root{background:var(--rootw);color:var(--root)}.sw.Leaf{background:var(--leafw);color:var(--leaf)}
+.sw.Flower{background:var(--flowerw);color:var(--flower)}.sw.Fruit{background:var(--fruitw);color:var(--fruit)}
+.sw.big{width:26px;height:22px;vertical-align:-5px}
+.grid{display:grid;gap:8px 48px;padding-top:12px}
+@media(min-width:960px){.grid{grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);align-items:start}.ringcol{position:sticky;top:120px}}
+.festival{background:var(--lem);border-radius:10px;padding:12px 14px;margin:12px 0 0}
+.festival p{margin:0}.festival p+p{margin-top:6px}
+.verse{margin:16px 0 6px;container-type:inline-size}
+.lines{font-size:clamp(20px,2.6vw,24px);line-height:1.5;margin:0}
+.lines span{display:block}
+.lines .key{color:var(--keyline)}
+.lines.de{color:var(--mute)}
+.pair{display:grid;gap:18px}
+@container (min-width:540px){.pair.both{grid-template-columns:1fr 1fr}.pair.both .lines{font-size:19px}}
+.lang{display:inline-flex;border:1px solid var(--rule);border-radius:999px;overflow:hidden;margin:10px 0 0}
+.lang button{font:inherit;font-size:14px;border:0;background:none;color:var(--ink);padding:8px 14px;min-height:40px;cursor:pointer}
+.lang button[aria-pressed=true]{background:var(--box);font-weight:600}
+.src{font-size:13px;color:var(--mute);margin:10px 0 0}
+.tabs{display:flex;gap:6px;margin-bottom:12px;flex-wrap:wrap}
+.tabs button{font:inherit;font-size:14px;letter-spacing:.06em;border:1px solid var(--rule);background:var(--bg);color:var(--ink);border-radius:999px;padding:8px 14px;min-height:40px;cursor:pointer}
+.tabs button[aria-pressed=true]{border-color:var(--sky);box-shadow:inset 0 0 0 1px var(--sky)}
+.card{background:var(--box);border-radius:12px;padding:16px 18px}
+.card p{margin:0 0 12px}.card p:last-child{margin:0}
+.card .lab{margin-bottom:2px}
+.card .med{font-size:18px;line-height:1.55}
+.card .med span{display:block}
+.card .med.de{color:var(--mute);font-size:16px}
+.ring{position:relative;width:100%;max-width:500px;margin:0 auto;aspect-ratio:1}
+.ring svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.ring text{font:13px Figtree,system-ui,sans-serif;fill:var(--ink)}
+.ring .seg{cursor:pointer}
+.ring .seg:focus-visible{outline:none;stroke:var(--sky);stroke-width:2}
+.mid{position:absolute;inset:30%;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;pointer-events:none}
+.mid .n{font-size:clamp(26px,5vw,38px);line-height:1}
+.mid .n i{font-style:normal;color:var(--sky);padding:0 .2em}
+.mid .lab{margin-top:6px}
+.mid .why{pointer-events:auto;font:inherit;font-size:13px;color:var(--sky);background:none;border:0;border-bottom:1px dotted var(--sky);padding:4px 2px;margin-top:4px;cursor:pointer;min-height:32px}
+.ring text.ax{fill:var(--mute);paint-order:stroke;stroke:var(--bg);stroke-width:4px}
+.ring .hit{cursor:help}
+.bubble{position:absolute;left:4%;right:4%;top:calc(50% + 46px);z-index:3;background:var(--lem);border:1px solid var(--rule);border-radius:12px;padding:12px 14px 10px;font-size:14px;line-height:1.45}
+.bubble::before,.bubble::after{content:"";position:absolute;left:50%;border:9px solid transparent;border-top:0}
+.bubble::before{top:-9px;margin-left:-9px;border-bottom-color:var(--rule)}
+.bubble::after{top:-8px;margin-left:-9px;border-bottom-color:var(--lem)}
+.bubble p{margin:0 0 6px}
+.bubble .cav{font-size:13px;color:var(--mute);margin:0}
+.bubble .x{position:absolute;top:2px;right:4px;font:inherit;font-size:20px;line-height:1;border:0;background:none;color:var(--mute);width:36px;height:36px;cursor:pointer}
+.keys{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px 16px;font-size:14px;margin:14px 0 0}
+.keys>span{display:flex;gap:8px;align-items:center;line-height:1.35}
+.keys .sw{flex:none;width:20px;height:14px}
+.mirror{margin-top:18px;container-type:inline-size}
+.mirror .lines{font-size:17px}
+.facts{display:flex;flex-wrap:wrap;gap:8px 18px;margin:0 0 6px;padding:0;list-style:none;font-size:15px}
+.facts li{white-space:nowrap}
+.tag{display:inline-block;font-size:13px;letter-spacing:.08em;text-transform:uppercase;padding:3px 10px;border-radius:999px;background:var(--leafw);color:var(--ink)}
+.tag.avoid{background:var(--fruitw)}.tag.partly{background:var(--flowerw)}
+.tz{font-size:13px;color:var(--mute);margin:4px 0 0}
+.ribbon{margin:18px 0 8px}
+.rb{position:relative;height:96px}
+.band{position:absolute;left:0;right:0;top:40px;height:30px;display:flex;border-radius:6px;overflow:hidden}
+.band span{height:100%;border-right:1px solid var(--bg)}
+.band .Root{background:var(--rootw)}.band .Leaf{background:var(--leafw)}.band .Flower{background:var(--flowerw)}.band .Fruit{background:var(--fruitw)}
+.mk{position:absolute;transform:translateX(-50%);text-align:center;font-size:14px;line-height:1;white-space:nowrap}
+.mk.moon{top:44px;width:22px;height:22px;border-radius:50%;background:var(--ink);box-shadow:0 0 0 3px var(--bg)}
+.mk.sun{top:46px;width:18px;height:18px;border-radius:50%;background:var(--lemon);box-shadow:0 0 0 2px var(--bg),0 0 0 3px color-mix(in srgb,var(--lemon) 60%,var(--ink))}
+.mk.pl{color:var(--ink);font-size:15px}
+.zl{position:absolute;top:76px;transform:translateX(-50%);font-size:13px;color:var(--mute);white-space:nowrap}
+.key{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:13px;color:var(--mute)}
+.key i{display:inline-block;width:12px;height:12px;border-radius:50%;vertical-align:-1px;margin-right:4px}
+.panels{columns:3 300px;column-gap:28px;margin-top:18px}
+.titlerow{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:6px 16px}
+.lcols{columns:2 360px;column-gap:28px}
+.lcols>p>em{display:block;font-style:normal;font-size:13px;letter-spacing:.12em;text-transform:uppercase;color:var(--mute);margin-top:6px;break-after:avoid}
+.lcols blockquote{break-inside:avoid}
+.lect{margin-top:8px}
+.panel{break-inside:avoid;margin:0 0 22px;display:inline-block;width:100%}
+.panel h2{margin-top:0}
+.panel p{margin:0 0 8px}
+.panel ul{margin:0 0 8px;padding-left:18px}.panel li{margin:0 0 6px}
+.sub{font-size:13px;letter-spacing:.12em;text-transform:uppercase;color:var(--mute);margin:12px 0 4px}
+blockquote{margin:10px 0;padding:10px 14px;background:var(--box);border-radius:10px}
+blockquote p{margin:0}
+cite{display:block;font-style:normal;font-size:13px;color:var(--mute);margin-top:6px}
+.mlist{list-style:none;margin:0;padding:0}
+.mlist a{display:grid;grid-template-columns:4.2em auto minmax(0,1fr) auto;gap:4px 12px;align-items:center;padding:12px 4px;border-bottom:1px solid var(--rule);text-decoration:none;color:var(--ink)}
+.mlist .d{font-weight:500}.mlist .d small{display:block;color:var(--mute);font-weight:400;font-size:13px}
+.mlist .m{color:var(--mute);font-size:14px}
+.mlist .x{font-size:14px;white-space:nowrap}
+.mlist a.avoid .d{color:var(--avoid)}
+.intro p{margin:0 0 6px}
+.doc{max-width:760px;padding-top:16px}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;font-size:14px;width:100%}
+th{font-weight:500;font-size:13px;letter-spacing:.1em;text-transform:uppercase;text-align:left;border-bottom:1px solid var(--ink);padding:6px 8px}
+td{padding:6px 8px;border-bottom:1px solid var(--rule);vertical-align:top}
+tbody tr:nth-child(even){background:var(--box)}
+.note{background:var(--box);border-radius:10px;padding:12px 14px;font-size:15px}
+.load{color:var(--mute);padding:24px 0}
+@media(max-width:600px){.mlist a{grid-template-columns:3.2em minmax(0,1fr) auto;grid-template-areas:'d t x' 'd m m'}.mlist .d{grid-area:d}.mlist .t{grid-area:t}.mlist .m{grid-area:m}.mlist .x{grid-area:x}}
+.wk{display:grid;grid-template-columns:auto minmax(0,1fr);gap:8px 14px;margin:0}
+.wk dt{font-size:13px;letter-spacing:.1em;text-transform:uppercase;color:var(--mute);padding-top:2px}
+.wk dd{margin:0}
+.wk .t{display:inline-block;font-size:11px;letter-spacing:.06em;border-radius:999px;padding:1px 8px;margin-left:6px;vertical-align:2px;white-space:nowrap}
+.wk .t.s{background:var(--leafw);color:var(--leaf);text-decoration:none}
+.wk .t.r{background:var(--bg);color:var(--mute);border:1px solid var(--rule);text-decoration:none}
+.wk .cs{display:inline-block;width:14px;height:14px;border-radius:50%;vertical-align:-2px;margin-right:6px;border:1px solid var(--rule)}
+.wknote{font-size:13px;color:var(--mute);margin:14px 0 0}
+.credits{margin-top:56px;border-top:1px solid var(--rule);padding-top:24px;padding-bottom:calc(32px + env(safe-area-inset-bottom,0px));font-size:14px;line-height:1.55;color:var(--ink)}
+.credits .made{font-size:15px;margin:0 0 18px}
+.credits .made strong{color:var(--sky);font-weight:600}
+.credits h2{margin-top:0}
+.credits .cols{columns:2 320px;column-gap:32px}
+.credits .grp{break-inside:avoid;margin:0 0 16px}
+.credits .grp p{margin:0 0 4px}
+.credits .grp b{display:block;font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--mute);font-weight:400;margin-bottom:4px}
+.credits ul{margin:0;padding-left:18px}.credits li{margin:0 0 3px}
+.credits .fine{font-size:13px;color:var(--mute);margin:8px 0 0}
+.skyline{display:flex;flex-wrap:wrap;align-items:center;gap:4px 14px;font-size:14px;margin:6px 0 2px;color:var(--ink)}
+.skyline span b{font-weight:600}
+.skyline .pl{font:inherit;font-size:13px;color:var(--sky);background:none;border:0;border-bottom:1px dotted var(--sky);padding:4px 0;cursor:pointer;min-height:32px}
+.placebox{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:6px 0 4px}
+.placebox select,.placebox button{font:inherit;font-size:14px;border:1px solid var(--rule);background:var(--bg);color:var(--ink);border-radius:999px;padding:6px 12px;min-height:36px}
+.jr{margin-top:14px;padding-top:12px;border-top:1px solid var(--rule)}
+.jr textarea{width:100%;box-sizing:border-box;font:inherit;font-size:16px;border:1px solid var(--rule);border-radius:10px;padding:10px 12px;background:var(--bg);color:var(--ink);resize:vertical}
+.jrow{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;margin-top:8px;font-size:14px}
+.jrow button{font:inherit;font-size:14px;border:1px solid var(--sky);background:var(--bg);color:var(--ink);border-radius:999px;padding:7px 16px;min-height:38px;cursor:pointer}
+.jlist{list-style:none;padding:0;margin:0}
+.jlist li{padding:12px 0;border-bottom:1px solid var(--rule)}
+.jlist .dt{font-size:13px;letter-spacing:.1em;text-transform:uppercase;color:var(--mute);display:block;margin-bottom:2px}
+.sbar{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(14px + env(safe-area-inset-bottom,0px));z-index:40;width:min(640px,calc(100vw - 24px));display:grid;gap:8px}
+.sin{display:flex;align-items:center;gap:8px;padding:6px 6px 6px 14px;border-radius:999px;background:var(--bg);color:var(--ink);box-shadow:0 8px 30px rgba(0,0,0,.22),inset 0 0 0 1px var(--rule)}
+.sin svg{width:16px;height:16px;color:var(--mute);flex:none}
+.sin input{flex:1;min-width:0;border:0;background:transparent;color:var(--ink);font:inherit;font-size:16px;outline:none;padding:8px 0}
+.sin .sx{border:0;background:transparent;color:var(--mute);font-size:22px;line-height:1;cursor:pointer;padding:0 4px;min-height:36px}
+.askbtn{border:0;cursor:pointer;font:inherit;font-weight:600;font-size:14px;padding:9px 14px;border-radius:999px;background:var(--ink);color:var(--bg);white-space:nowrap;min-height:38px}
+.sres{max-height:min(55vh,460px);overflow:auto;border-radius:18px;background:var(--bg);color:var(--ink);box-shadow:0 12px 40px rgba(0,0,0,.25),inset 0 0 0 1px var(--rule);padding:8px}
+.shead{margin:6px 10px 4px;font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--mute)}
+.askcard{display:grid;grid-template-columns:auto 1fr auto;gap:10px;align-items:center;margin:2px 2px 8px;padding:12px;border-radius:14px;text-decoration:none;color:var(--ink);background:var(--skyw);box-shadow:inset 0 0 0 1px var(--sky)}
+.askcard b{display:block;font-size:15px}.askcard span span{display:block;font-size:13px;color:var(--mute);margin-top:2px}
+.askcard .ai{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;font-weight:700;font-size:13px;background:var(--sky);color:#fff}
+.chips2{display:flex;flex-wrap:wrap;gap:8px;padding:4px 8px 8px}
+.chips2 a{padding:8px 12px;border-radius:999px;text-decoration:none;color:var(--ink);font-size:14px;box-shadow:inset 0 0 0 1px var(--rule)}
+.sres button.hit{display:block;width:100%;text-align:left;border:0;background:transparent;color:var(--ink);font:inherit;padding:9px 10px;border-radius:12px;cursor:pointer}
+.sres button.hit:hover,.sres button.hit:focus-visible{background:var(--box);outline:none}
+.sres .hit b{display:block;font-size:15px;font-weight:600}.sres .hit span{display:block;font-size:13px;color:var(--mute);margin-top:2px}
+.sres mark{background:var(--lem);color:inherit;box-shadow:inset 0 -2px 0 var(--lemon);border-radius:2px}
+.sres .none{padding:8px 10px;color:var(--mute);font-size:14px;margin:0}
+.flash{animation:flash 1.8s ease}@keyframes flash{0%,45%{background:var(--lem)}100%{background:transparent}}
+.credits{padding-bottom:calc(96px + env(safe-area-inset-bottom,0px))}
+@media print{.sbar{display:none}}
+.practice{background:var(--lem);border-radius:14px;padding:18px 18px 16px;margin-top:8px;box-shadow:inset 0 0 0 1px var(--rule)}
+.practice .wk1{margin:0 0 14px}
+.practice .wk1 h3{font-weight:400;font-size:clamp(22px,4.6vw,28px);line-height:1.2;margin:4px 0 6px;color:var(--ink)}
+.practice .wk1 p{margin:0}
+.practice .part{border-top:1px solid var(--rule);padding:12px 0 4px}
+.practice .part>h3{font-weight:400;font-size:13px;letter-spacing:.16em;text-transform:uppercase;color:var(--mute);margin:0 0 8px;display:flex;gap:8px;align-items:center}
+.practice .part.now>h3{color:var(--ink)}
+.practice .part.now>h3::after{content:"now";font-size:11px;letter-spacing:.08em;background:var(--sky);color:#fff;border-radius:999px;padding:1px 8px}
+.practice .it{margin:0 0 12px}
+.practice .it>p{margin:0}
+.practice .it .lab{margin:0 0 2px}
+.practice blockquote.sq{background:none;border-radius:0;margin:6px 0 0;padding:6px 0 6px 12px;border-left:3px solid var(--lemon);font-size:15px;line-height:1.5}
+.practice blockquote.sq p{margin:0}
+.practice blockquote.sq cite{display:block;font-style:normal;font-size:12px;color:var(--mute);margin-top:2px}
+.practice .med{font-size:17px;line-height:1.55;margin:4px 0 0}.practice .med span{display:block}.practice .med.de{color:var(--mute);font-size:15px}
+.practice .note{font-size:14px;color:var(--mute);border-top:1px solid var(--rule);padding-top:10px;margin:4px 0 0}
+.practice .jr{border-top:0;padding-top:0;margin:6px 0 16px}
+.btnlab span{display:inline-block;font-size:14px;border:1px solid var(--sky);border-radius:999px;padding:7px 16px;cursor:pointer}
+.jrow #jexp{font:inherit;font-size:14px;border:1px solid var(--sky);background:var(--bg);color:var(--ink);border-radius:999px;padding:7px 16px;min-height:38px;cursor:pointer}
+</style>
+
+<header>
+  <div class="wrap">
+    <div class="bar">
+      <a class="brand" href="#today">Astro calendar</a>
+      <div class="seg" role="group" aria-label="Hemisphere">
+        <button id="h-south" data-h="south">South</button>
+        <button id="h-north" data-h="north">North</button>
+      </div>
+    </div>
+    <nav id="nav">
+      <a href="#today" data-v="day">Today</a>
+      <a href="#month" data-v="month">Month</a>
+      <a href="#year" data-v="year">Year</a>
+      <a href="#meditations" data-v="meditations">Meditations</a>
+      <a href="#sources" data-v="sources">Quotes</a>
+      <a href="#about" data-v="about">About</a>
+    </nav>
+  </div>
+</header>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+  <filter id="wh" x="-5%" y="-20%" width="110%" height="140%"><feTurbulence type="fractalNoise" baseFrequency=".02" numOctaves="3" seed="4" result="n"/>
+  <feDisplacementMap in="SourceGraphic" in2="n" scale="14" result="d"/><feMorphology in="d" operator="erode" radius="2" result="e"/>
+  <feComposite in="d" in2="e" operator="out" result="rim"/><feComponentTransfer in="rim" result="rimd"><feFuncR type="linear" slope=".84"/><feFuncG type="linear" slope=".84"/><feFuncB type="linear" slope=".88"/></feComponentTransfer>
+  <feMerge><feMergeNode in="d"/><feMergeNode in="rimd"/></feMerge></filter>
+  <filter id="wr" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency=".035" numOctaves="3" seed="7" result="n"/>
+  <feDisplacementMap in="SourceGraphic" in2="n" scale="5" result="d"/><feMorphology in="d" operator="erode" radius="1.5" result="e"/>
+  <feComposite in="d" in2="e" operator="out" result="rim"/><feComponentTransfer in="rim" result="rimd"><feFuncR type="linear" slope=".82"/><feFuncG type="linear" slope=".82"/><feFuncB type="linear" slope=".86"/></feComponentTransfer>
+  <feMerge><feMergeNode in="d"/><feMergeNode in="rimd"/></feMerge></filter>
+</defs></svg>
+<main id="main"><p class="load wrap">Loading the calendar…</p></main>
+<div class="sbar" id="sbar" role="search"><div class="sres" id="sres" hidden></div><div class="sin"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="7" cy="7" r="4.6" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M10.5 10.5l3.5 3.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg><input id="sq" type="search" placeholder="Search the calendar, or ask AI…" aria-label="Search the calendar or ask AI" autocomplete="off" enterkeyhint="search"><button type="button" class="sx" id="sx" aria-label="Clear" hidden>×</button><button type="button" class="askbtn" id="askbtn">Ask AI <span aria-hidden="true">↗</span></button></div></div>
+<footer class="credits wrap" aria-label="Credits">
+  <p class="made">Made by <strong>Explorix</strong> with <strong>Claude</strong> (Anthropic) · © 2026 Explorix</p>
+  <h2>Thank you for the contributions of</h2>
+  <div class="cols">
+    <div class="grp"><b>Rudolf Steiner (1861–1925)</b><p>Verses, exercises, meditations and every quote come from these works:</p><ul><li>GA 10 · <em>Knowledge of the Higher Worlds</em></li><li>GA 13 · <em>Occult Science</em></li><li>GA 40 · <em>The Calendar of the Soul</em></li><li>GA 136 · <em>Spiritual Beings in the Heavenly Bodies and in the Kingdoms of Nature</em></li><li>GA 201 · <em>Man: Hieroglyph of the Universe</em></li><li>GA 229 · <em>The Four Seasons and the Archangels</em></li><li>GA 230 · <em>Man as Symphony of the Creative Word</em></li><li>GA 233a · <em>Easter</em></li><li>GA 245 · <em>Guidance in Esoteric Training</em></li><li>GA 279 · <em>Eurythmy as Visible Speech</em></li><li>GA 293 · <em>Study of Man</em></li><li>GA 323 · <em>Astronomy Course</em></li><li>GA 327 · <em>Agriculture Course</em></li><li>GA 346 · <em>The Book of Revelation and the Work of the Priest</em></li><li>GA 348 · <em>Health and Illness</em></li><li>GA 350 · <em>Learning to See in the Spiritual World</em></li><li>GA 351 · <em>Bees</em></li><li>GA 354 · <em>The Evolution of the Earth and Man and the Influence of the Stars</em></li></ul></div>
+    <div class="grp"><b>Texts and translations</b><ul>
+      <li><a href="https://rsarchive.org" target="_blank" rel="noopener">The Rudolf Steiner Archive</a> (rsarchive.org): online texts used to check every quote word for word; its published translations are linked, not copied</li>
+      <li><a href="https://archive.org" target="_blank" rel="noopener">Internet Archive</a>: scan of <em>Wahrspruchworte</em> (GA 40), used to check the German verses</li></ul></div>
+    <div class="grp"><b>Sowing and the Moon</b><ul>
+      <li>For gardeners: our <a href="https://mathistic.github.io/biodynamic-calendar/" target="_blank" rel="noopener">Biodynamic Calendar</a></li>
+      <li>Maria Thun (1922–2012): Root, Leaf, Flower and Fruit days from the Moon's constellation; <em>The Maria Thun Biodynamic Calendar</em> (Floris Books)</li>
+      <li>Brian Keats: the unequal constellations</li>
+      <li>Biodynamic Association (UK): guidance on the preparations</li></ul></div>
+    <div class="grp"><b>Astronomy</b><ul>
+      <li><a href="https://rhodesmill.org/pyephem/" target="_blank" rel="noopener">PyEphem</a> (Brandon Rhodes): positions of the Sun, Moon and planets</li>
+      <li>International Astronomical Union: constellation boundaries along the ecliptic</li>
+      <li><a href="https://github.com/mourner/suncalc" target="_blank" rel="noopener">SunCalc</a> (Vladimir Agafonkin): sunrise, sunset and moonrise for your place</li></ul></div>
+    <div class="grp"><b>Weekday card</b><ul>
+      <li><a href="https://en.anthro.wiki/Planetary_metal" target="_blank" rel="noopener">AnthroWiki</a>: planets, metals and trees; Wilhelm Pelikan, <em>Sieben Metalle</em> (The Secrets of Metals)</li>
+      <li>Waldorf colour and grain of the day, as shared by <a href="https://rhythmsofplay.com/7-reasons-to-add-the-waldorf-color-of-the-day-to-your-daily-rhythm/" target="_blank" rel="noopener">Rhythms of Play</a> and <a href="https://bellalunatoys.com/blogs/moon-child-blog-sarah-baldwin/the-grain-of-the-day" target="_blank" rel="noopener">Bella Luna Toys</a></li></ul></div>
+  </div>
+  <p class="fine">Steiner's German originals are in the public domain; the English verses are a literal rendering by this project. The astronomy is calculated; the influences are Steiner's and Thun's teachings, not established science. Calendar data 2026–2027, times in UTC.</p>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/suncalc@1.9.0/suncalc.js"></script>
+<script>
+{
+const FIRST='2026-01-01', LAST='2027-12-31';
+const MONTHS=['January','February','March','April','May','June','July','August','September','October','November','December'];
+const WD=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'];
+const ZOD=[['Aries',24.7,'Fruit','Ar'],['Taurus',36.7,'Root','Ta'],['Gemini',27.9,'Flower','Ge'],['Cancer',20.1,'Leaf','Cn'],
+['Leo',36.0,'Fruit','Le'],['Virgo',43.9,'Root','Vi'],['Libra',23.0,'Flower','Li'],['Scorpio',25.2,'Leaf','Sc'],
+['Sagittarius',33.4,'Fruit','Sg'],['Capricorn',28.0,'Root','Cp'],['Aquarius',24.0,'Flower','Aq'],['Pisces',37.1,'Leaf','Pi']];
+let acc=0;const ZPOS={};ZOD.forEach(([n,w])=>{ZPOS[n]={a:acc/3.6,b:(acc+w)/3.6};acc+=w});
+// Verse seasons (the soul mood of the verse) and the painted horizon for each archangel
+const SEASONS=[
+  {k:'Raphael',when:'Easter to St John’s',from:1,to:11,fill:'var(--raph)',rim:'var(--raphd)',sw:'#DCE8D0'},
+  {k:'Uriel',when:'St John’s to Michaelmas',from:12,to:25,fill:'var(--uri)',rim:'var(--urid)',sw:'#F5E6C4'},
+  {k:'Michael',when:'Michaelmas to Christmas',from:26,to:37,fill:'var(--mich)',rim:'var(--michd)',sw:'#F1DCCB'},
+  {k:'Gabriel',when:'Christmas to Easter',from:38,to:52,fill:'var(--gab)',rim:'var(--gabd)',sw:'#D5ECF6'}];
+const HORIZON={
+  Raphael:['#D5ECF6','#DCE8D0','#F7EDC0'],Uriel:['#E3F2F8','#F5E6C4','#F7EDC0'],
+  Michael:['#EAF5FA','#F1DCCB','#F3D3D7'],Gabriel:['#D5ECF6','#EFEEEC','#E8ECF3']};
+const seasonOf=n=>SEASONS.find(s=>n>=s.from&&n<=s.to);
+const mirrorOf=n=>53-n;
+const main=document.getElementById('main');
+const cache={};
+let hemi='south',lang='en',picked=null,ringDay=null;
+try{hemi=localStorage.getItem('astro-hemi')||'south';lang=localStorage.getItem('soul-lang')||'en'}catch(e){}
+
+const pad=n=>String(n).padStart(2,'0');
+const iso=d=>d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());
+const parse=s=>{const[y,m,d]=s.split('-').map(Number);return new Date(y,m-1,d)};
+const clamp=s=>s<FIRST?FIRST:s>LAST?LAST:s;
+const today=()=>clamp(iso(new Date()));
+const addDays=(s,n)=>{const d=parse(s);d.setDate(d.getDate()+n);return iso(d)};
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+async function get(name){
+  if(!cache[name]){cache[name]=fetch('data/'+name+'.json').then(r=>{if(!r.ok)throw new Error(name);return r.json()})}
+  return cache[name];
+}
+const monthData=ym=>get(hemi+'-'+ym);
+const swatches=types=>(types||[]).map(t=>`<span class="sw ${t}" title="${t}"></span>`).join(' ');
+const typeText=types=>(types||[]).join(' / ')||'—';
+function longDate(s){const d=parse(s);return ['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'][d.getDay()]+' '+d.getDate()+' '+MONTHS[d.getMonth()]+' '+d.getFullYear()}
+function tzNote(s){
+  const off=-parse(s).getTimezoneOffset()/60;
+  if(!off)return 'Times are in UTC, the same as your device clock.';
+  const h=Math.abs(off);
+  return `Times are in UTC. Your device is UTC${off>0?'+':'−'}${h}, so ${off>0?'add':'subtract'} ${h} h.`;
+}
+function zoneAt(name){
+  const m=String(name).match(/(\w+)\s*→\s*(\w+)/);
+  if(m&&ZPOS[m[2]])return ZPOS[m[2]].a;
+  const z=ZPOS[String(name).split(' ')[0]];return z?(z.a+z.b)/2:null;
+}
+
+function horizon(angel){
+  const [sky,ground,accent]=HORIZON[angel]||HORIZON.Raphael;
+  return `<svg class="horizon" viewBox="0 0 1200 150" preserveAspectRatio="none" aria-hidden="true"><g filter="url(#wh)">
+    <path d="M-20 0H1220V92C1000 70 860 108 640 90S240 64-20 96Z" fill="${sky}"/>
+    <path d="M-20 104C220 80 420 120 660 100S1020 84 1220 106V160H-20Z" fill="${ground}"/>
+    <circle cx="980" cy="52" r="26" fill="${accent}"/></g></svg>`;
+}
+
+const lines=(arr,cls,key)=>`<p class="lines ${cls}">${arr.map((l,i)=>`<span${key&&i===arr.length-1?' class="key"':''}>${esc(l)}</span>`).join('')}</p>`;
+function verseHTML(soul,n,mode,key){
+  const v=soul.verses[n];if(!v)return '';
+  if(mode==='de')return lines(v.de,'',key);
+  if(mode==='both')return lines(v.de,'de',false)+lines(v.en,'',key);
+  return lines(v.en,'',key);
+}
+
+function cardHTML(soul,day,t){
+  const p=day.people||{}, v=soul.verses[day.verse], m=soul.med[p.meditation];
+  const w=p.weekday||{}, mo=p.month||{};
+  const medLines=m?(lang==='de'?`<p class="med">${m.de.map(l=>`<span>${esc(l)}</span>`).join('')}</p>`:
+    lang==='both'?`<p class="med de">${m.de.map(l=>`<span>${esc(l)}</span>`).join('')}</p><p class="med">${m.en.map(l=>`<span>${esc(l)}</span>`).join('')}</p>`:
+    `<p class="med">${m.en.map(l=>`<span>${esc(l)}</span>`).join('')}</p>`):'';
+  const row=(lab,html)=>html?`<p class="lab">${lab}</p><p>${html}</p>`:'';
+  if(t==='morning')return row('Carry one line into the day',v?`<strong>${esc((lang==='de'?v.de:v.en).slice(-1)[0])}</strong>`:'')+
+    row('Thinking',p.thinking)+row(`Exercise of the month · ${esc(mo.n||'')}`,mo.title?`<strong>${mo.title}.</strong> ${mo.text}`:mo.text);
+  if(t==='day')return row(w.day?`${esc(w.day)} · GA 245`:'Today',w.title?`<strong>${w.title}.</strong> ${w.text}`:(w.text||''))+
+    row('Feeling',p.feeling)+row('Willing',p.willing)+row('Nature',p.nature)+row('Wellbeing',p.wellbeing);
+  return (m?`<p class="lab">Tonight from 6 pm · ${esc(m.title)}</p>${medLines}<p><a href="#meditations/${p.meditation.toLowerCase()}">All weekday meditations</a></p>`:'')+
+    row('Evening review',p.review)+journalBox();
+}
+
+function ringSVG(W,day,sel){
+  const c=W/2,R=W*.47,r=W*.33,gap=.012;
+  const pt=(a,rad)=>[c+rad*Math.sin(a),c-rad*Math.cos(a)];
+  const am=n=>(n-.5)/52*2*Math.PI;
+  let segs='';
+  for(let n=1;n<=52;n++){
+    const a0=(n-1)/52*2*Math.PI+gap,a1=n/52*2*Math.PI-gap,se=seasonOf(n),on=n===sel||n===mirrorOf(sel);
+    const [x0,y0]=pt(a0,R),[x1,y1]=pt(a1,R),[x2,y2]=pt(a1,r),[x3,y3]=pt(a0,r);
+    segs+=`<path class="seg" tabindex="0" role="button" aria-label="Verse ${n}, ${se.k}" data-n="${n}" d="M${x0} ${y0}A${R} ${R} 0 0 1 ${x1} ${y1}L${x2} ${y2}A${r} ${r} 0 0 0 ${x3} ${y3}Z" fill="${on?se.rim:se.fill}" fill-opacity="${on?.85:1}"/>`;
+  }
+  const [mx0,my0]=pt(am(sel),r-6),[mx1,my1]=pt(am(mirrorOf(sel)),r-6),tdot=pt(am(day.verse),R+10);
+  const labs=[1,13,26,39].map(n=>{const [x,y]=pt(am(n),R+14);return `<text x="${x}" y="${y+4}" text-anchor="middle">${n}</text>`}).join('');
+  return `<svg viewBox="0 0 ${W} ${W}" aria-label="The 52 verses of the Calendar of the Soul"><g filter="url(#wr)">${segs}</g>
+    <line x1="${c}" y1="${c-r+4}" x2="${c}" y2="${c+r-4}" stroke="var(--rule)" stroke-width="1" stroke-dasharray="1 4"/>
+    <text class="ax" x="${c}" y="${c-r+18}" text-anchor="middle">Easter</text><text class="ax" x="${c}" y="${c+r-10}" text-anchor="middle">Michaelmas</text>
+    <line x1="${mx0}" y1="${my0}" x2="${mx1}" y2="${my1}" stroke="var(--sky)" stroke-width="1.5" stroke-dasharray="2 5" stroke-linecap="round"/>
+    <line class="hit" x1="${mx0}" y1="${my0}" x2="${mx1}" y2="${my1}" stroke="transparent" stroke-width="22"/>
+    <circle cx="${tdot[0]}" cy="${tdot[1]}" r="4" fill="var(--sky)"/>${labs}</svg>`;
+}
+let ro=null,pinned=false;
+const ord=n=>n+(n%100>=11&&n%100<=13?'th':({1:'st',2:'nd',3:'rd'}[n%10]||'th'));
+function bubbleHTML(n){
+  const m=mirrorOf(n),a=Math.min(n,m),b=Math.max(n,m);
+  return `<button class="x" id="bx" aria-label="Close">×</button>
+  <p><strong>Why ${n} and ${m} are mirrors</strong></p>
+  <p>${a} + ${b} = 53. Every verse <em>n</em> pairs with 53 − <em>n</em>.</p>
+  <p>Verse ${a} is the ${ord(a)} verse counting forward from Easter; verse ${b} is the ${ord(a)} counting back. They sit level across the Easter–Michaelmas line, so the dotted line runs straight across.</p>
+  <p>Steiner's preface (1912/13) calls summer and winter a "pendulum swing" of the soul. Read together, a pair shows that swing: what the outer world gives the soul in one half, the soul finds within itself in the other.</p>
+  <p class="cav">Steiner's prefaces do not spell out the 53 − <em>n</em> pairs. The Steiner Archive lays the verses out this way and says Steiner lettered verses 1–26 a to z (not yet checked in his manuscript).</p>`;
+}
+function wireBubble(){
+  const bub=document.getElementById('bubble'),why=document.getElementById('why'),hit=document.querySelector('#ring .hit');
+  if(!bub)return;
+  bub.innerHTML=bubbleHTML(picked);bub.hidden=!pinned;
+  const show=()=>{bub.hidden=false};
+  const hide=()=>{if(!pinned)bub.hidden=true};
+  const set=v=>{pinned=v;bub.hidden=!v;why.setAttribute('aria-expanded',String(v))};
+  why.onclick=()=>set(!pinned);
+  why.onmouseenter=show;why.onmouseleave=hide;
+  if(hit){hit.addEventListener('mouseenter',show);hit.addEventListener('mouseleave',hide);hit.addEventListener('click',()=>set(true))}
+  document.getElementById('bx').onclick=()=>set(false);
+}
+function drawRing(soul,day){
+  const el=document.getElementById('ring');if(!el)return;
+  el.querySelector('svg')?.remove();
+  el.insertAdjacentHTML('afterbegin',ringSVG(el.clientWidth||320,day,picked));
+  el.querySelectorAll('.seg').forEach(p=>{
+    const go=()=>{picked=+p.dataset.n;drawRing(soul,day);mirrorBox(soul,day)};
+    p.addEventListener('click',go);p.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();go()}});
+  });
+  document.getElementById('mid').innerHTML=`<div class="n">${picked}<i>↔</i>${mirrorOf(picked)}</div><p class="lab">${picked===+day.verse?'This week and its mirror':seasonOf(picked).k}</p><button class="why" id="why" aria-expanded="${pinned}">Why mirrors?</button>`;
+  wireBubble();
+}
+function mirrorBox(soul,day){
+  const m=mirrorOf(picked);
+  document.getElementById('mirror').innerHTML=`<div class="pair both">
+    <div><p class="lab">Verse ${picked}${picked===+day.verse?' · this week':''}</p>${verseHTML(soul,picked,lang==='de'?'de':'en',false)}</div>
+    <div><p class="lab">Mirror · verse ${m}</p>${verseHTML(soul,m,lang==='de'?'de':'en',false)}</div></div>`;
+}
+
+function ribbon(day){
+  const sky=(day.sections||[]).filter(s=>s.panel==='sky').map(s=>s.html).join(' ');
+  const sun=(sky.match(/Sun in <strong>(\w+)/)||[])[1];
+  const plan=(day.sections||[]).find(s=>/^Planets/.test(s.label));
+  const pls=[];if(plan){for(const m of plan.html.matchAll(/([☿♀♂♃♄♅♆♇])\s+(\w+)/g))pls.push([m[1],m[2]])}
+  const band=ZOD.map(([n,w,t])=>`<span class="${t}" style="width:${(w/3.6).toFixed(2)}%" title="${n}: ${t} days"></span>`).join('');
+  const labs=ZOD.map(([n,w,t,ab])=>{const z=ZPOS[n];return `<span class="zl" style="left:${((z.a+z.b)/2).toFixed(2)}%">${innerWidth<1000?ab:n}</span>`}).join('');
+  const seen={};const pm=pls.map(([g,c])=>{const x=zoneAt(c);if(x==null)return '';seen[c]=(seen[c]||0)+1;
+    const off=(seen[c]-1)*15-((pls.filter(p=>p[1]===c).length-1)*7.5);
+    return `<span class="mk pl" style="left:calc(${x.toFixed(2)}% + ${off}px);top:16px" title="${esc(g+' in '+c)}">${g}</span>`}).join('');
+  const mx=zoneAt(day.moonIn),sx=sun?zoneAt(sun):null;
+  return `<div class="ribbon" aria-label="Moon, Sun and planets against the constellations"><div class="rb">${pm}<div class="band">${band}</div>
+    ${sx!=null?`<span class="mk sun" style="left:${sx.toFixed(2)}%" title="Sun in ${esc(sun)}"></span>`:''}
+    ${mx!=null?`<span class="mk moon" style="left:${mx.toFixed(2)}%" title="Moon in ${esc(day.moonIn)}"></span>`:''}${labs}</div>
+    <div class="key"><span><i style="background:var(--ink)"></i>Moon</span><span><i style="background:var(--lemon)"></i>Sun</span><span>☿ ♀ ♂ ♃ ♄ ♅ ♆ ♇ planets</span>
+    <span><span class="sw Root"></span> Root</span><span><span class="sw Leaf"></span> Leaf</span><span><span class="sw Flower"></span> Flower</span><span><span class="sw Fruit"></span> Fruit</span>
+    <span>Real constellation widths (Virgo 44°, Cancer 20°)</span></div></div>`;
+}
+/* Weekday card. s = checked in Steiner's own text; r = later tradition (source named). */
+const GA346='https://rsarchive.org/Religion/GA346/English/UNK1995/19240910v02.html',AW='https://en.anthro.wiki/Planetary_metal';
+const WEEK=[
+ {d:'Sunday',p:'Sun',a:'Michael',as:'s',an:'Michael "lived in the sun" (GA 346, 10 Sep 1924)',v:'AU',m:'gold',tr:'ash',c:'white',cx:'#F7F5EF',g:'wheat',bd:''},
+ {d:'Monday',p:'Moon',a:'Gabriel',as:'r',an:'AnthroWiki table; no Steiner passage found yet',v:'EI',m:'silver',tr:'cherry',c:'purple',cx:'#7D5A8C',g:'rice',bd:'505 oak bark'},
+ {d:'Tuesday',p:'Mars',a:'Samael',as:'s',an:'Samael gets his main impulses from Mars (GA 346, 10 Sep 1924)',v:'E',m:'iron',tr:'oak',c:'red',cx:'#C2404F',g:'barley',bd:'504 stinging nettle'},
+ {d:'Wednesday',p:'Mercury',a:'Raphael',as:'r',an:'AnthroWiki table; no Steiner passage found yet',v:'I',m:'quicksilver',tr:'elm',c:'yellow',cx:'#E0C33E',g:'millet',bd:'503 chamomile'},
+ {d:'Thursday',p:'Jupiter',a:'Zachariel',as:'s',an:'Zachariel draws his forces from Jupiter (GA 346, 10 Sep 1924)',v:'O',m:'tin',tr:'maple',c:'orange',cx:'#D98A3A',g:'rye',bd:'506 dandelion'},
+ {d:'Friday',p:'Venus',a:'Anael',as:'s',an:'Anael draws his forces from Venus (GA 346, 10 Sep 1924)',v:'A',m:'copper',tr:'birch',c:'green',cx:'#859F52',g:'oats',bd:'502 yarrow'},
+ {d:'Saturday',p:'Saturn',a:'Oriphiel',as:'s',an:'Oriphiel gets most of his impulses from Saturn (GA 346, 10 Sep 1924)',v:'U',m:'lead',tr:'beech',c:'blue',cx:'#209DCC',g:'maize',bd:'507 valerian'}];
+function weekHTML(date){
+  const w=WEEK[parse(date).getDay()];
+  const tag=(k,title,href)=>`<a class="t ${k}" title="${esc(title)}"${href?` href="${href}" target="_blank" rel="noopener"`:''}>${k==='s'?'Steiner':'tradition'}</a>`;
+  const row=(lab,val,t)=>val?`<dt>${lab}</dt><dd>${val}${t}</dd>`:'';
+  return `<h2>${w.d} · day of ${w.p}</h2><div class="card"><dl class="wk">
+    ${row('Archangel',w.a,tag(w.as,w.an,w.as==='s'?GA346:AW))}
+    ${row('Vowel',w.v,tag('s','Eurythmy: planet vowels, GA 279, Dornach 8 July 1924',''))}
+    ${row('Metal',w.m,tag('r','Old planet metals; AnthroWiki table (Pelikan, Sieben Metalle)',AW))}
+    ${row('Tree',w.tr,tag('r','AnthroWiki table; no lecture named',AW))}
+    ${row('Colour',`<span class="cs" style="background:${w.cx}"></span>${w.c}`,tag('r','Waldorf colour of the day; no source given',''))}
+    ${row('Grain',w.g,tag('r','Waldorf grain of the day; lists differ between schools',''))}
+    ${row('Preparation',w.bd,tag('r','Planet links are later biodynamic tradition, not Steiner',''))}
+  </dl><p class="wknote"><strong>Steiner</strong> = checked in his own text: archangels in <a href="${GA346}" target="_blank" rel="noopener">GA 346</a> (10 Sep 1924), vowels in GA 279 (8 July 1924). <strong>tradition</strong> = later or Waldorf custom: metals and trees from the <a href="${AW}" target="_blank" rel="noopener">AnthroWiki table</a>; colours and grains from Waldorf practice (lists differ); preparations from later biodynamic practice.</p><p class="wknote">The weekday archangels follow the planets; the season archangel above follows the year. Left out: planet organs (Steiner called such tables "nonsense", GA 348) and tones and crystals (no source found).</p></div>`;
+}
+/* ---- Place, sunrise, sunset, moonrise ---- */
+const PLACES=[['Sydney',-33.87,151.21,'Australia/Sydney'],['Melbourne',-37.81,144.96,'Australia/Melbourne'],['Brisbane',-27.47,153.03,'Australia/Brisbane'],
+ ['Canberra',-35.28,149.13,'Australia/Sydney'],['Adelaide',-34.93,138.6,'Australia/Adelaide'],['Perth',-31.95,115.86,'Australia/Perth'],['Hobart',-42.88,147.33,'Australia/Hobart'],
+ ['Auckland',-36.85,174.76,'Pacific/Auckland'],['London',51.51,-0.13,'Europe/London'],['Dornach',47.48,7.62,'Europe/Zurich']];
+let place={n:'Sydney',lat:-33.87,lon:151.21,tz:'Australia/Sydney'};
+try{const p=JSON.parse(localStorage.getItem('soul-place')||'null');if(p&&isFinite(p.lat)&&isFinite(p.lon))place=p}catch(e){}
+const devTz=()=>{try{return Intl.DateTimeFormat().resolvedOptions().timeZone}catch(e){return undefined}};
+function offMin(tz,ms){try{const t=new Date(ms).toLocaleString('en-US',{timeZone:tz,timeZoneName:'longOffset'});const m=t.match(/GMT([+-])(\d{2}):?(\d{2})?/);
+  return m?(m[1]==='-'?-1:1)*(+m[2]*60+ +(m[3]||0)):0}catch(e){return 0}}
+function hm(d,tz){return d&&!isNaN(d)?d.toLocaleTimeString('en-AU',{hour:'numeric',minute:'2-digit',timeZone:tz}).replace(' ',''):'—'}
+function moonRiseSet(start,lat,lon){
+  const h0=0.133*Math.PI/180,step=5*60e3;let rise=null,set=null,prev=SunCalc.getMoonPosition(new Date(start),lat,lon).altitude-h0;
+  for(let t=start+step;t<=start+864e5;t+=step){const a=SunCalc.getMoonPosition(new Date(t),lat,lon).altitude-h0;
+    if(prev<0&&a>=0&&!rise)rise=new Date(t-step*a/(a-prev));if(prev>=0&&a<0&&!set)set=new Date(t-step*a/(a-prev));prev=a}
+  return {rise,set};
+}
+function skyLine(date){
+  if(!window.SunCalc)return '';
+  const tz=place.tz||devTz();const [y,m,d]=date.split('-').map(Number);
+  const start=Date.UTC(y,m-1,d)-offMin(tz,Date.UTC(y,m-1,d,12))*60e3;
+  const s=SunCalc.getTimes(new Date(start+12*36e5),place.lat,place.lon), mo=moonRiseSet(start,place.lat,place.lon);
+  const lit=Math.round(SunCalc.getMoonIllumination(new Date(start+12*36e5)).fraction*100);
+  return `<span>Sunrise <b>${hm(s.sunrise,tz)}</b></span><span>Sunset <b>${hm(s.sunset,tz)}</b></span>
+    <span>Moonrise <b>${hm(mo.rise,tz)}</b></span><span>Moonset <b>${hm(mo.set,tz)}</b></span><span>Moon ${lit}% lit</span>
+    <button class="pl" id="plbtn" aria-expanded="false">${esc(place.n)} · change</button>`;
+}
+function wireSky(date){
+  const el=document.getElementById('skyline');if(!el)return;
+  el.innerHTML=skyLine(date);const b=document.getElementById('plbtn');if(!b)return;
+  b.onclick=()=>{let box=document.getElementById('placebox');if(box){box.remove();b.setAttribute('aria-expanded','false');return}
+    box=document.createElement('div');box.className='placebox';box.id='placebox';
+    box.innerHTML=`<select aria-label="Place">${PLACES.map(p=>`<option${p[0]===place.n?' selected':''}>${p[0]}</option>`).join('')}${PLACES.some(p=>p[0]===place.n)?'':`<option selected>${esc(place.n)}</option>`}</select>`+
+      (navigator.geolocation?'<button type="button" id="geo">Use my location</button>':'')+'<span class="src" id="geomsg"></span>';
+    el.after(box);b.setAttribute('aria-expanded','true');
+    const save=p=>{place=p;try{localStorage.setItem('soul-place',JSON.stringify(p))}catch(e){};box.remove();wireSky(date)};
+    box.querySelector('select').onchange=e=>{const p=PLACES.find(x=>x[0]===e.target.value);if(p)save({n:p[0],lat:p[1],lon:p[2],tz:p[3]})};
+    const g=box.querySelector('#geo');if(g)g.onclick=()=>{document.getElementById('geomsg').textContent='Finding you…';
+      navigator.geolocation.getCurrentPosition(pos=>save({n:'My location',lat:+pos.coords.latitude.toFixed(2),lon:+pos.coords.longitude.toFixed(2),tz:devTz()}),
+        ()=>{document.getElementById('geomsg').textContent='Location not available here; pick a city.'},{timeout:10000})};
+  };
+}
+
+/* ---- Evening journal: private to each viewer (db data/users/<id>), else this device ---- */
+let jstore=null;
+async function journalStore(){
+  if(jstore)return jstore;
+  try{if(window.claude&&claude.use){const [db,user]=await Promise.all([claude.use('db'),claude.use('user')]);
+    const id=db&&user?await user.id():null;
+    if(id){const col=db.collection('data/users/'+id);
+      jstore={cloud:true,get:async d=>{const x=await col.doc('j-'+d).get();return x.exists?x.data():null},
+        set:(d,o)=>col.doc('j-'+d).set(o),del:d=>col.doc('j-'+d).delete(),
+        all:async()=>(await col.get()).docs.filter(x=>x.id.startsWith('j-')).map(x=>({date:x.id.slice(2),...x.data()}))};return jstore}}}catch(e){}
+  const key='soul-journal',rd=()=>{try{return JSON.parse(localStorage.getItem(key)||'{}')}catch(e){return {}}},wr=o=>{try{localStorage.setItem(key,JSON.stringify(o))}catch(e){}};
+  jstore={cloud:false,get:async d=>rd()[d]||null,set:async(d,o)=>{const a=rd();a[d]=o;wr(a)},del:async d=>{const a=rd();delete a[d];wr(a)},
+    all:async()=>Object.entries(rd()).map(([date,o])=>({date,...o}))};
+  return jstore;
+}
+function journalBox(){return `<div class="jr"><label class="lab" for="jtext">My evening line</label>
+  <textarea id="jtext" rows="2" maxlength="600" placeholder="One line from tonight's review"></textarea>
+  <div class="jrow"><button type="button" id="jsave">Save</button><span class="src" id="jmsg" role="status"></span><a href="#journal">My journal</a>
+  <button type="button" id="ics">6 pm reminders</button></div></div>`}
+async function wireJournal(date,verse){
+  const ta=document.getElementById('jtext'),btn=document.getElementById('jsave'),msg=document.getElementById('jmsg');if(!ta)return;
+  wireIcs();
+  msg.textContent='Loading…';
+  let st;try{st=await journalStore();const e=await st.get(date);if(document.getElementById('jtext')!==ta)return;
+    if(e&&e.text)ta.value=e.text;msg.textContent=st.cloud?'Private to you':'Saved on this device only'}catch(e){msg.textContent='Journal not available right now'}
+  btn.onclick=async()=>{const t=ta.value.trim();btn.disabled=true;msg.textContent='Saving…';
+    try{if(t)await st.set(date,{text:t,verse:+verse,saved:new Date().toISOString()});else await st.del(date);msg.textContent=t?'Saved':'Removed'}
+    catch(e){msg.textContent=e&&e.code==='quota_exceeded'?'Journal is full':'Could not save; try again'}btn.disabled=false};
+}
+async function showJournal(){
+  main.innerHTML=`<div class="wrap"><div class="doc"><h1>My journal</h1><p class="lede">One line from each evening's review.</p><p class="src" id="jinfo">Loading…</p>
+  <div class="jrow"><button type="button" id="jexp">Export journal</button><label class="btnlab"><input type="file" id="jimp" accept=".json,application/json" hidden><span>Import journal</span></label><span class="src" id="jio" role="status"></span></div>
+  <p class="src">Export saves your lines as a file you can keep anywhere (Files, iCloud, Google Drive). Import adds lines from such a file; a line for the same evening is replaced.</p>
+  <ul class="jlist" id="jl"></ul></div></div>`;scrollTo(0,0);
+  const io=document.getElementById('jio');
+  document.getElementById('jexp').onclick=async()=>{try{const st=await journalStore(),all=(await st.all()).filter(x=>x.text).sort((a,b)=>a.date.localeCompare(b.date));
+    if(!all.length){io.textContent='Nothing to export yet';return}
+    await saveFile('soul-journal-'+today()+'.json',JSON.stringify({app:'soul-calendar-journal',version:1,entries:all.map(x=>({date:x.date,verse:x.verse||null,text:x.text,saved:x.saved||null}))},null,1),'application/json');io.textContent='Exported '+all.length+(all.length===1?' evening':' evenings')}
+    catch(e){if(!e||e.code!=='declined')io.textContent='Could not export here'}};
+  document.getElementById('jimp').onchange=async e=>{const f=e.target.files[0];if(!f)return;io.textContent='Importing…';
+    try{const d=JSON.parse(await f.text()),list=Array.isArray(d)?d:d.entries;if(!Array.isArray(list))throw 0;const st=await journalStore();let n=0;
+      for(const x of list){if(!x||!/^\d{4}-\d{2}-\d{2}$/.test(x.date)||typeof x.text!=='string'||!x.text.trim())continue;
+        await st.set(x.date,{text:x.text.trim().slice(0,600),verse:+x.verse||null,saved:x.saved||new Date().toISOString()});n++}
+      io.textContent='Imported '+n+(n===1?' evening':' evenings');showJournal()}catch(err){io.textContent='That file is not a journal export'}};
+  const info=document.getElementById('jinfo'),ul=document.getElementById('jl');
+  try{const st=await journalStore(),all=(await st.all()).filter(x=>x.text).sort((a,b)=>b.date.localeCompare(a.date));
+    info.textContent=(all.length?all.length+(all.length===1?' evening · ':' evenings · '):'No lines yet. Add one in Today → From 6 pm. ')+(st.cloud?'Private to you.':'Saved on this device only.');
+    all.forEach(x=>{const li=document.createElement('li'),a=document.createElement('a'),p=document.createElement('div');
+      a.href='#day/'+x.date;a.className='dt';a.textContent=longDate(x.date)+(x.verse?' · verse '+x.verse:'');p.textContent=x.text;li.append(a,p);ul.append(li)});
+  }catch(e){info.textContent='Journal not available right now.'}
+}
+
+/* Save a generated file: claude.ai downloads capability, else a normal browser download */
+async function saveFile(name,text,mime){
+  let dl=null;try{dl=window.claude&&claude.use?await claude.use('downloads'):null}catch(e){}
+  if(dl){await dl.save({filename:name,data:text});return}
+  const u=URL.createObjectURL(new Blob([text],{type:mime})),a=document.createElement('a');a.href=u;a.download=name;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),4000);
+}
+/* ---- 6 pm reminders: one weekly calendar event per evening with that night's meditation ---- */
+async function wireIcs(){
+  const b=document.getElementById('ics');if(!b)return;
+  b.onclick=async()=>{const soul=await get('soul');const DAYS=['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'],BY=['SU','MO','TU','WE','TH','FR','SA'];
+    const esc2=t=>t.replace(/\\/g,'\\\\').replace(/;/g,'\;').replace(/,/g,'\\,').replace(/\n/g,'\\n');
+    const fold=l=>{let o='',u=l;while(u.length>73){o+=u.slice(0,73)+'\r\n ';u=u.slice(73)}return o+u};
+    const base=new Date(2026,11,6);const L=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Explorix//Soul calendar//EN','CALSCALE:GREGORIAN'];
+    for(let i=0;i<7;i++){const d=new Date(base);d.setDate(base.getDate()+i);const wd=d.getDay(),next=DAYS[(wd+1)%7],m=soul.med[next];if(!m)continue;
+      const ymd=`${d.getFullYear()}${pad(d.getMonth()+1)}${pad(d.getDate())}`;
+      const body=`${m.title}\n\n${m.en.join('\n')}\n\n${m.de.join('\n')}\n\nSteiner: the day begins at 6 pm, so tonight belongs to ${next}.`;
+      L.push('BEGIN:VEVENT',`UID:soul-6pm-${BY[wd]}@explorix`,'DTSTAMP:20261207T000000Z',`DTSTART:${ymd}T180000`,`DTEND:${ymd}T181500`,`RRULE:FREQ=WEEKLY;BYDAY=${BY[wd]}`,
+        fold('SUMMARY:'+esc2(`Tonight's meditation · ${next}`)),fold('DESCRIPTION:'+esc2(body)),
+        'BEGIN:VALARM','ACTION:DISPLAY',fold('DESCRIPTION:'+esc2(`Tonight's meditation · ${next}`)),'TRIGGER:PT0M','END:VALARM','END:VEVENT')}
+    L.push('END:VCALENDAR');
+    try{await saveFile('soul-6pm-reminders.ics',L.join('\r\n')+'\r\n','text/calendar');document.getElementById('jmsg').textContent='Open the file to add the reminders'}
+    catch(e){if(e&&e.code!=='declined')document.getElementById('jmsg').textContent='Could not make the file here'}};
+}
+/* ---- Search and Ask AI (as on the Biodynamic Calendar) ---- */
+let curCtx={date:null,verse:null,angel:''};
+const TXT=el=>(el.textContent||'').replace(/\s+/g,' ').trim();
+let PIDX=null;
+async function pageIndex(){
+  if(PIDX)return PIDX;PIDX=[];
+  for(const [name,label] of [['meditations','Meditations'],['sources','Quotes']]){try{const d=await get('page-'+name),H=document.createElement('div');H.innerHTML=d.html;let head='';
+    for(const el of H.querySelectorAll('h2,h3,h4,p,li,blockquote')){const x=TXT(el);if(/^H/.test(el.tagName)){head=x;continue}if(x.length<15)continue;
+      PIDX.push({t:label+(head?' · '+head:''),x,go:{hash:'#'+name,text:x.slice(0,60)}})}}catch(e){}}
+  return PIDX;
+}
+function liveIndex(){const out=[];let head=document.querySelector('#main h1');head=head?TXT(head):'';
+  for(const el of document.querySelectorAll('#main h1,#main h2,#main .lab,#main p,#main li,#main dd,#main blockquote,#main .verse')){const x=TXT(el);
+    if(/^H/.test(el.tagName)||el.classList.contains('lab')){head=x;continue}if(x.length<6)continue;out.push({t:'This page'+(head?' · '+head:''),x,go:{el}})}
+  return out}
+const escR=t=>t.replace(/[.*+?^${}()|[\]\\]/g,'\\$&');
+function snip(x,ws){const lx=x.toLowerCase();let at=-1;for(const w of ws){at=lx.indexOf(w);if(at>=0)break}const a=Math.max(0,at-50);
+  let t=esc((a?'…':'')+x.slice(a,a+170)+(x.length>a+170?'…':''));for(const w of ws)t=t.replace(new RegExp('('+escR(esc(w))+')','gi'),'<mark>$1</mark>');return t}
+function ctxLine(){const d=curCtx.date||today();return longDate(d)+(curCtx.verse?' · week '+curCtx.verse:'')+' · '+(hemi==='south'?'southern':'northern')+' hemisphere'}
+function askURL(q){const ctx="Rudolf Steiner's Calendar of the Soul, "+ctxLine()+'. ';return 'https://www.google.com/search?udm=50&q='+encodeURIComponent(ctx+q)}
+function askCard(q){return `<a class="askcard" href="${esc(askURL(q))}" target="_blank" rel="noopener"><span class="ai">AI</span><span><b>Ask AI: “${esc(q)}”</b><span>Google AI answers in a new tab · free, no sign-in</span><span>For: ${esc(ctxLine())}</span></span><span aria-hidden="true">↗</span></a>`}
+const SUGG=["What does this week's Calendar of the Soul verse mean?","How do I practise Steiner's evening review?","What are Steiner's six subsidiary exercises?","How can I meditate on the weekday verse?"];
+let RES=[];
+function showSugg(){const R=document.getElementById('sres');RES=[];
+  R.innerHTML='<p class="shead">Type to search the calendar, or ask AI</p><div class="chips2">'+SUGG.map(x=>`<a href="${esc(askURL(x))}" target="_blank" rel="noopener">${esc(x)} ↗</a>`).join('')+'</div><p class="none">AI answers come from Google, not from this calendar; check them against Steiner\'s own words.</p>';R.hidden=false}
+async function doSearch(){const SQ=document.getElementById('sq'),q=SQ.value.trim(),R=document.getElementById('sres');document.getElementById('sx').hidden=!q;
+  if(q.length<2){if(document.activeElement===SQ)showSugg();else R.hidden=true;return}
+  const idx=liveIndex().concat(await pageIndex());if(SQ.value.trim()!==q)return;
+  const ws=q.toLowerCase().split(/\s+/).filter(w=>w.length>1);
+  const hits=idx.map(e=>{const L=(e.t+' '+e.x).toLowerCase();let sc=0;for(const w of ws){if(!L.includes(w))return null;sc+=e.t.toLowerCase().includes(w)?3:1}if(e.go.el)sc+=2;return [sc,e]}).filter(Boolean).sort((a,b)=>b[0]-a[0]);
+  const seen=new Set(),top=[];for(const [,e] of hits){const k=e.x.slice(0,80);if(seen.has(k))continue;seen.add(k);top.push(e);if(top.length>=8)break}
+  RES=top;R.innerHTML=askCard(q)+'<p class="shead">In the calendar</p>'+(top.length?top.map((e,i)=>`<button type="button" class="hit" data-h="${i}"><b>${esc(e.t)}</b><span>${snip(e.x,ws)}</span></button>`).join(''):'<p class="none">No match here. Try Ask AI above.</p>');R.hidden=false}
+function flashEl(el){if(!el)return;const d=el.closest('details');if(d)d.open=true;el.scrollIntoView({behavior:'smooth',block:'center'});el.classList.remove('flash');void el.offsetWidth;el.classList.add('flash')}
+function goHit(e){document.getElementById('sres').hidden=true;const g=e.go;if(g.el){flashEl(g.el);return}
+  location.hash=g.hash;let n=0;const t=setInterval(()=>{n++;const el=[...document.querySelectorAll('#main p,#main li,#main blockquote')].find(x=>TXT(x).startsWith(g.text));
+    if(el||n>30){clearInterval(t);flashEl(el)}},100)}
+function wireSearch(){const SQ=document.getElementById('sq');if(!SQ)return;let st;
+  SQ.addEventListener('input',()=>{clearTimeout(st);st=setTimeout(doSearch,120)});SQ.addEventListener('focus',()=>doSearch());
+  document.getElementById('askbtn').addEventListener('click',()=>{const q=SQ.value.trim();if(q.length<2){SQ.focus();showSugg();return}window.open(askURL(q),'_blank','noopener')});
+  SQ.addEventListener('keydown',e=>{if(e.key==='Escape'){SQ.value='';doSearch();SQ.blur()}if(e.key==='Enter'){e.preventDefault();if(RES[0])goHit(RES[0]);else if(SQ.value.trim().length>1)window.open(askURL(SQ.value.trim()),'_blank','noopener')}});
+  document.getElementById('sres').addEventListener('click',e=>{const b=e.target.closest('.hit');if(b)goHit(RES[+b.dataset.h])});
+  document.getElementById('sx').addEventListener('click',()=>{SQ.value='';doSearch();SQ.focus()});
+  document.addEventListener('click',e=>{if(!e.target.closest('#sbar'))document.getElementById('sres').hidden=true})}
+/* ---- Today's practice: the People realm, ordered as a day, each practice with its own Steiner quote ---- */
+function fixQ(h){return h.replace(/<code>/g,'‘').replace(/<\/code>/g,'‘').replace(/‘([^‘’'<]*)'/g,'‘$1’').replace(/`([^`'<]*)'/g,'‘$1’')}
+function lecGroups(html){const H=document.createElement('div');H.innerHTML=fixQ(html||'');const g=[];let cur=null;
+  for(const el of [...H.children]){if(el.tagName==='P'&&el.querySelector('em')&&el.children.length===1&&!el.textContent.includes('“')){cur={name:el.textContent.trim(),q:[]};g.push(cur)}
+    else if(el.tagName==='BLOCKQUOTE'&&cur)cur.q.push(el.outerHTML)}
+  return g}
+const STOP=new Set('about after again their there these those which while where would could should other being every never always first quietly really today tries without'.split(' '));
+const words=t=>new Set((t||'').toLowerCase().replace(/<[^>]+>/g,' ').match(/[a-z]{4,}/g)?.filter(w=>!STOP.has(w)).map(w=>w.replace(/(ing|ness|ed|s)$/,''))||[]);
+function practiceHTML(soul,day,now){
+  const p=day.people||{},w=p.weekday||{},mo=p.month||{},v=soul.verses[day.verse],m=soul.med[p.meditation];
+  const lec=day.sections.find(s=>s.label.startsWith('From the lectures'));
+  const pq=(lecGroups(lec&&lec.html).find(x=>/People/.test(x.name))||{q:[]}).q;
+  const items={weekday:(w.title||'')+' '+(w.text||''),month:(mo.title||'')+' '+(mo.text||''),thinking:p.thinking,feeling:p.feeling,willing:p.willing,nature:p.nature,review:p.review,wellbeing:p.wellbeing};
+  const att={},extra=[];
+  pq.forEach(q=>{const qw=words(q.replace(/<cite[\s\S]*<\/cite>/,''));let best=null,bs=1;
+    for(const [k,t] of Object.entries(items)){let sc=0;for(const x of words(t))if(qw.has(x))sc++;if(sc>bs){bs=sc;best=k}}
+    if(best)(att[best]=att[best]||[]).push(q);else extra.push(q)});
+  const sq=k=>(att[k]||[]).map(q=>q.replace('<blockquote>','<blockquote class="sq">')).join('');
+  const it=(lab,html,k)=>html?`<div class="it"><p class="lab">${lab}</p><p>${html}</p>${k?sq(k):''}</div>`:'';
+  const ml=a=>a.map(l=>`<span>${esc(l)}</span>`).join('');
+  const med=m?(lang==='de'?`<p class="med">${ml(m.de)}</p>`:lang==='both'?`<p class="med de">${ml(m.de)}</p><p class="med">${ml(m.en)}</p>`:`<p class="med">${ml(m.en)}</p>`):'';
+  const part=(id,title,body)=>`<div class="part${now===id?' now':''}"><h3>${title}</h3>${body}</div>`;
+  return `<section class="practice" aria-labelledby="ptitle"><h2 id="ptitle" style="margin-top:0">Today's practice</h2>
+    <div class="wk1"><p class="lab">${esc(w.day||'Today')} · weekday exercise</p>
+      <h3>${w.title||esc(w.text||'')}</h3>${w.title&&w.text?`<p>${w.text}${w.trains?' <em>('+w.trains+')</em>':''}</p>`:''}${sq('weekday')}</div>
+    ${part('morning','Morning',it('Carry one line into the day',v?`<strong>${esc((lang==='de'?v.de:v.en).slice(-1)[0])}</strong>`:'')+it('Thinking',p.thinking,'thinking')+
+      it(`Exercise of the month · ${esc(mo.n||'')}`,mo.title?`<strong>${mo.title}.</strong> ${mo.text}`:mo.text,'month'))}
+    ${part('day','Day',it('Feeling',p.feeling,'feeling')+it('Willing',p.willing,'willing')+it('Nature',p.nature,'nature'))}
+    ${part('evening','From 6 pm',it('Evening review',p.review,'review')+journalBox()+
+      (m?`<div class="it"><p class="lab">Tonight's meditation · ${esc(m.title)}</p>${med}<p class="src"><a href="#meditations/${p.meditation.toLowerCase()}">All weekday meditations</a> · the day begins at 6 pm</p></div>`:''))}
+    ${p.wellbeing||extra.length?`<div class="note">${p.wellbeing?`<strong>Wellbeing.</strong> ${p.wellbeing}`:''}${sq('wellbeing')}${extra.map(q=>q.replace('<blockquote>','<blockquote class="sq">')).join('')}</div>`:''}
+  </section>`;
+}
+function elementsHTML(day){
+  const by=l=>day.sections.find(s=>s.label.startsWith(l));
+  const part=(l,sub)=>{const x=by(l);return x?(sub?`<p class="sub">${esc(sub)}</p>`:'')+x.html:''};
+  const p=day.people||{},w=p.weekday||{},mo=p.month||{};
+  const li=(lab,html)=>html?`<li><strong>${lab}</strong> ${html}</li>`:'';
+  const med=p.meditation?`<a href="#meditations/${p.meditation.toLowerCase()}">${esc(p.meditation)}</a> verse (the day begins at 6 pm)`:'';
+  const people=`<ul>${li('Weekday exercise'+(w.day?' · '+esc(w.day):'')+':',w.title?`${w.title}. ${w.text}${w.trains?' <em>('+w.trains+')</em>':''}`:(w.text||''))}
+    ${li('Month exercise'+(mo.n?' '+mo.n:'')+':',mo.title?`${mo.title}. ${mo.text}`:(mo.text||''))}
+    ${li('Thinking:',p.thinking)}${li('Feeling:',p.feeling)}${li('Willing:',p.willing)}
+    ${li('Wellbeing:',p.wellbeing)}${li('Nature:',p.nature)}${li('Evening review:',p.review)}${li('Meditation from 6 pm:',med)}</ul>`;
+  const cards=[['Sky',part('Sky')],['Planets',part('Planets')+part('Planet notes','Planet notes')],['Galaxy',part('Galaxy')],
+    ['Season',part('Season')],['Plants',part('Plants')+part('Preparations','Preparations')+`<p class="src">Gardening? See the full <a href="https://mathistic.github.io/biodynamic-calendar/" target="_blank" rel="noopener">Biodynamic Calendar</a> for sowing, planting and the preparations.</p>`],['Bees',part('Bees')],
+    ['Animals',part('Animals')]].filter(c=>c[1].trim());
+  const lec0=by('From the lectures');let lec=null;
+  if(lec0){const g=lecGroups(lec0.html).filter(x=>!/People/.test(x.name));lec={html:g.map(x=>`<p><em>${esc(x.name)}</em></p>`+x.q.join('')).join('')}}
+  const n=lec?(lec.html.match(/<blockquote/g)||[]).length:0;
+  return `<div class="panels">${cards.map(([t,h])=>`<section class="panel"><h2>${t}</h2>${h}</section>`).join('')}</div>
+    ${lec?`<section class="lect"><h2>From the lectures · ${n} more verified quotes for today</h2><div class="lcols">${lec.html}</div></section>`:''}`;
+}
+async function showDay(date){
+  date=clamp(date);
+  const [data,soul]=await Promise.all([monthData(date.slice(0,7)),get('soul')]);
+  const day=data.days.find(d=>d.date===date)||data.days[0];
+  const se=day.season||{}, vs=seasonOf(+day.verse);
+  if(ringDay!==date+hemi){picked=+day.verse;ringDay=date+hemi}
+  const ev=day.sections.filter(s=>s.panel==='events').map(s=>s.html).join('');
+  const st={good:'Good day',partly:'Partly unfavourable',avoid:'Unfavourable times'}[day.status]||'';
+  const isToday=date===today(), hr=new Date().getHours();
+  const tab=isToday?(hr>=18?'evening':hr<11?'morning':'day'):'day';
+  main.innerHTML=`${horizon(se.angel)}<div class="wrap">
+    <div class="stripnav"><button id="prev" aria-label="Previous day">‹ Prev</button><a class="btn" href="#today">Today</a><button id="next" aria-label="Next day">Next ›</button></div>
+    <div class="strip" id="strip">${data.days.map(d=>{const dt=parse(d.date);
+      return `<a class="chip${d.date===date?' on':''}${d.status==='avoid'?' avoid':''}" href="#day/${d.date}" id="c-${d.date}">${WD[dt.getDay()]}<b>${dt.getDate()}</b><small>v ${esc(d.verse)}</small>${swatches(d.types)}</a>`}).join('')}</div>
+    <div class="grid">
+      <div>
+        <p class="lab"><b>${longDate(date)}</b></p>
+        <div class="titlerow"><h1 class="sky">Calendar of the Soul</h1><div class="seg hemi" role="group" aria-label="Hemisphere"><button data-h="south">Southern</button><button data-h="north">Northern</button></div></div>
+        <p class="lab">Week ${esc(day.verse)} · ${esc(se.angel||vs.k)}${se.note?' ('+esc(se.note.replace(/^[^(]*\(|\)$/g,''))+')':''} · ${esc(se.season||'')} · ${hemi==='south'?'south':'north'}</p>
+        <div class="skyline" id="skyline"></div>
+        ${ev?`<div class="festival">${ev}</div>`:''}
+        <div class="verse"><div class="pair${lang==='both'?' both':''}" id="verse">${verseHTML(soul,day.verse,lang,true)}</div>
+          <div class="lang" role="group" aria-label="Language"><button data-l="en">English</button><button data-l="de">Deutsch</button><button data-l="both">Both</button></div>
+          <p class="src">Rudolf Steiner, GA 40 (1912). German original; literal English by this project. <a href="https://rsarchive.org/COTS/" target="_blank" rel="noopener">Published translations</a></p></div>
+        <div id="practice"></div>
+        ${weekHTML(date)}
+      </div>
+      <div class="ringcol">
+        <h2>The year of the soul</h2>
+        <div class="ring" id="ring"><div class="mid" id="mid"></div><div class="bubble" id="bubble" role="note" hidden></div></div>
+        <div class="keys">${SEASONS.map(s=>`<span><span class="sw" style="background:${s.sw};color:${s.rim}"></span><span><strong>${s.k}</strong> · ${s.when}</span></span>`).join('')}</div>
+        <div class="mirror" id="mirror"></div>
+      </div>
+    </div>
+    <h2>The day in full</h2>
+    <ul class="facts">
+      <li>${swatches(day.types).replace(/class="sw /g,'class="sw big ')} <strong>${typeText(day.types)}</strong> day</li>
+      <li>Moon ${day.moon==='up'?'rising ↗':'sinking ↘'} in <strong>${esc(day.moonIn)}</strong></li>
+      <li>Day of <strong>${esc(day.planet)}</strong></li>
+      <li><span class="tag ${day.status}">${st}</span></li>
+    </ul>
+    <p class="tz">${tzNote(date)}</p>
+    ${ribbon(day)}
+    ${elementsHTML(day)}</div>`;
+  const setTab=()=>{document.getElementById('practice').innerHTML=practiceHTML(soul,day,isToday?tab:'');wireJournal(date,day.verse)};
+  const setLang=l=>{lang=l;try{localStorage.setItem('soul-lang',l)}catch(e){}
+    const v=document.getElementById('verse');v.className='pair'+(l==='both'?' both':'');v.innerHTML=verseHTML(soul,day.verse,l,true);
+    document.querySelectorAll('.lang button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.l===l)));
+    setTab(main.dataset.tab||tab);mirrorBox(soul,day)};
+  document.querySelectorAll('.lang button').forEach(b=>b.onclick=()=>setLang(b.dataset.l));
+  main.dataset.tab=tab;setLang(lang);
+  drawRing(soul,day);wireSky(date);curCtx={date,verse:day.verse,angel:se.angel||''};
+  main.querySelectorAll('.hemi button').forEach(b=>b.onclick=()=>{setHemi(b.dataset.h);route()});setHemi(hemi);
+  if(ro)ro.disconnect();ro=new ResizeObserver(()=>drawRing(soul,day));ro.observe(document.getElementById('ring'));
+  document.getElementById('prev').onclick=()=>{location.hash='#day/'+clamp(addDays(date,-1))};
+  document.getElementById('next').onclick=()=>{location.hash='#day/'+clamp(addDays(date,1))};
+  const c=document.getElementById('c-'+date);if(c)c.scrollIntoView({inline:'center',block:'nearest'});
+  scrollTo(0,0);
+}
+
+async function showMonth(ym){
+  const data=await monthData(ym);
+  const [y,m]=ym.split('-').map(Number);
+  const prev=m===1?`${y-1}-12`:`${y}-${pad(m-1)}`,next=m===12?`${y+1}-01`:`${y}-${pad(m+1)}`;
+  const can=s=>s>=FIRST.slice(0,7)&&s<=LAST.slice(0,7);
+  main.innerHTML=`<div class="wrap">
+    <div class="stripnav">${can(prev)?`<a class="btn" href="#month/${prev}">‹ ${MONTHS[parse(prev+'-01').getMonth()]}</a>`:'<span></span>'}
+    ${can(next)?`<a class="btn" href="#month/${next}">${MONTHS[parse(next+'-01').getMonth()]} ›</a>`:'<span></span>'}</div>
+    <h1>${MONTHS[m-1]} ${y}</h1>
+    <div class="intro">${data.intro.map(p=>`<p>${p}</p>`).join('')}</div>
+    <ul class="mlist">${data.days.map(d=>{const dt=parse(d.date);
+      return `<li><a href="#day/${d.date}" class="${d.status==='avoid'?'avoid':''}"><span class="d">${dt.getDate()}<small>${WD[dt.getDay()]}</small></span>
+      <span class="t">${swatches(d.types)} ${typeText(d.types)}</span>
+      <span class="m">Verse ${esc(d.verse)} · Moon ${d.moon==='up'?'↗':'↘'} ${esc(d.moonIn)} · ${esc(d.planet)}</span>
+      <span class="x">${esc(d.key||'')}${d.status==='avoid'?' avoid':''}</span></a></li>`}).join('')}</ul>
+    <p class="tz">${tzNote(ym+'-15')} ⭐ favourable aspect · ⛔ unfavourable times · 🌑🌕 new and full Moon.</p></div>`;
+  scrollTo(0,0);
+}
+async function showYear(y){
+  const data=await get(hemi+'-'+y);
+  const other=y==='2026'?'2027':'2026';
+  main.innerHTML=`<div class="wrap"><div class="stripnav"><span></span><a class="btn" href="#year/${other}">${other} ›</a></div>
+    <h1>${y} at a glance</h1><p class="lede">${hemi==='south'?'Southern':'Northern'} Hemisphere. Tap a date to open its day.</p>
+    <div class="doc">${data.html}</div></div>`;
+  scrollTo(0,0);
+}
+async function showPage(name,anchor){
+  const data=await get('page-'+name);
+  main.innerHTML=`<div class="wrap"><div class="doc">${data.html}</div></div>`;
+  const t=anchor&&document.getElementById(anchor);
+  if(t)t.scrollIntoView();else scrollTo(0,0);
+}
+function showAbout(){
+  main.innerHTML=`<div class="wrap"><div class="doc"><h1>About this calendar</h1>
+  <p class="lede">A calendar for the soul: each day opens on the week's Calendar of the Soul verse and one practice for the morning, the day and the evening, with the sky and the garden below.</p>
+  <h2>How to read a day</h2>
+  <ul><li><strong>The verse</strong>: Steiner's Calendar of the Soul (GA 40), one verse a week. In the south it runs 26 weeks on from the north. Each verse has a mirror across the year (verse n and 53 − n).</li>
+  <li><strong>Morning, day, from 6 pm</strong>: the weekday and monthly exercises, thinking, feeling and willing, nature observation, the evening review and the weekday meditation (GA 245, GA 10, GA 13, GA 293). Steiner: the day begins at 6 pm, so the evening meditation is the next day's verse.</li>
+  <li><strong>Day type</strong> (Root, Leaf, Flower, Fruit) comes from the Moon's real constellation, as Maria Thun used it. It guides plants only.</li>
+  <li><strong>Rising ↗ / sinking ↘</strong> Moon: sow and graft while rising; transplant, prune and spread compost while sinking. Red dates have unfavourable times (nodes, perigee, eclipses, occultations).</li></ul>
+  <h2>Principles</h2>
+  <ul><li>Plants, animals and people are kept as separate realms.</li>
+  <li>Every Steiner quote was checked word for word against rsarchive.org (205 quotes).</li>
+  <li>The astronomy is accurate; the influences are Steiner and Thun's teachings, not established science. Steiner's own cautions stay visible.</li></ul>
+  <h2>Data</h2>
+  <p class="note">Calendar for 2026 and 2027 as generated on 23 November 2026. All times are UTC. German verses are Steiner's 1912 originals (public domain); the English is a literal rendering by this project.</p></div></div>`;
+  scrollTo(0,0);
+}
+
+async function route(){
+  const h=decodeURIComponent(location.hash.slice(1));
+  const [v,arg]=h.split('/');
+  document.querySelectorAll('#nav a').forEach(a=>a.classList.toggle('on',a.dataset.v===(v==='today'||!v?'day':v)));
+  try{
+    if(!v||v==='today')await showDay(today());
+    else if(v==='day')await showDay(arg||today());
+    else if(v==='month')await showMonth(arg||today().slice(0,7));
+    else if(v==='year')await showYear(arg||today().slice(0,4));
+    else if(v==='meditations')await showPage('meditations',arg);
+    else if(v==='sources')await showPage('sources',arg);
+    else if(v==='about')showAbout();
+    else if(v==='journal')await showJournal();
+    else await showDay(today());
+  }catch(e){main.innerHTML=`<div class="wrap"><p class="note">This part of the calendar could not be loaded. Check the connection and try again.</p></div>`}
+}
+function setHemi(h){
+  hemi=h;try{localStorage.setItem('astro-hemi',h)}catch(e){}
+  document.querySelectorAll('.seg button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.h===h)));
+}
+document.querySelectorAll('.seg button').forEach(b=>b.onclick=()=>{setHemi(b.dataset.h);route()});
+document.addEventListener('keydown',e=>{
+  if(e.target.closest&&e.target.closest('.ring'))return;
+  if(location.hash&&!location.hash.startsWith('#day')&&location.hash!=='#today')return;
+  if(e.key==='ArrowLeft')document.getElementById('prev')?.click();
+  if(e.key==='ArrowRight')document.getElementById('next')?.click();
+});
+setHemi(hemi);
+addEventListener('hashchange',route);wireSearch();
+route();
+}
+</script>
+
+</html>
