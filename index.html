@@ -51,7 +51,8 @@ a{color:var(--sky)}
 body::before{content:"";position:fixed;top:0;left:0;right:0;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:30}
 header{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:var(--bg);border-bottom:1px solid var(--rule)}
 .bar{display:flex;align-items:center;gap:12px;flex-wrap:wrap;padding-block:10px}
-.brand{font-weight:500;letter-spacing:.18em;text-transform:uppercase;color:var(--sky);font-size:15px;text-decoration:none;margin-right:auto}
+.brand img{display:block;border-radius:50%;flex:none}
+.brand{display:inline-flex;align-items:center;gap:9px;font-weight:500;letter-spacing:.18em;text-transform:uppercase;color:var(--sky);font-size:15px;text-decoration:none;margin-right:auto}
 .seg{display:inline-flex;border:1px solid var(--rule);border-radius:999px;overflow:hidden}
 .seg button{font:inherit;font-size:14px;border:0;background:none;color:var(--ink);padding:8px 14px;min-height:40px;cursor:pointer}
 .seg button[aria-pressed=true]{background:var(--box);font-weight:600}
@@ -280,7 +281,7 @@ blockquote.sq p{margin:0}blockquote.sq cite{display:block;font-style:normal;font
 <header>
   <div class="wrap">
     <div class="bar">
-      <a class="brand" href="#today">Calendar of the Soul</a>
+      <a class="brand" href="#today"><img src="icon-192.png" alt="" width="34" height="34">Calendar of the Soul</a>
       <div class="seg" role="group" aria-label="Hemisphere">
         <button id="h-south" data-h="south">South</button>
         <button id="h-north" data-h="north">North</button>
