@@ -114,7 +114,7 @@ h3,h4{font-weight:500;font-size:18px;margin:24px 0 8px;scroll-margin-top:130px}
 .mid{position:absolute;inset:30%;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;pointer-events:none}
 .mid .n{font-size:clamp(26px,5vw,38px);line-height:1}
 .mid .n i{font-style:normal;color:var(--sky);padding:0 .2em}
-.mid .lab{margin-top:6px}
+.mid .lab{margin-top:6px}.mid .n,.mid .lab{background:var(--bg);padding:2px 8px;border-radius:8px}
 .mid .why{pointer-events:auto;font:inherit;font-size:13px;color:var(--sky);background:none;border:0;border-bottom:1px dotted var(--sky);padding:4px 2px;margin-top:4px;cursor:pointer;min-height:32px}
 .ring text.ax{fill:var(--mute);paint-order:stroke;stroke:var(--bg);stroke-width:4px}
 .ring .hit{cursor:help}
@@ -318,7 +318,7 @@ blockquote.sq p{margin:0}blockquote.sq cite{display:block;font-style:normal;font
       <li><a href="https://rsarchive.org" target="_blank" rel="noopener">The Rudolf Steiner Archive</a> (rsarchive.org): online texts used to check every quote word for word; its published translations are linked, not copied</li>
       <li><a href="https://archive.org" target="_blank" rel="noopener">Internet Archive</a>: scan of <em>Wahrspruchworte</em> (GA 40), used to check the German verses</li></ul></div>
     <div class="grp"><b>Sowing and the Moon</b><ul>
-      <li>For gardeners: our <a href="https://mathistic.github.io/biodynamic-calendar/" target="_blank" rel="noopener">Biodynamic Calendar</a></li>
+      <li>For gardeners: our <a href="https://biodynamic.pages.dev/" target="_blank" rel="noopener">Biodynamic Calendar</a></li>
       <li>Maria Thun (1922–2012): Root, Leaf, Flower and Fruit days from the Moon's constellation; <em>The Maria Thun Biodynamic Calendar</em> (Floris Books)</li>
       <li>Brian Keats: the unequal constellations</li>
       <li>Biodynamic Association (UK): guidance on the preparations</li></ul></div>
@@ -429,7 +429,7 @@ function ringSVG(W,day,sel){
     segs+=`<path class="seg" tabindex="0" role="button" aria-label="Verse ${n}, ${se.k}" data-n="${n}" d="M${x0} ${y0}A${R} ${R} 0 0 1 ${x1} ${y1}L${x2} ${y2}A${r} ${r} 0 0 0 ${x3} ${y3}Z" fill="${on?se.rim:se.fill}" fill-opacity="${on?.85:1}"/>`;
   }
   const [mx0,my0]=pt(am(sel),r-6),[mx1,my1]=pt(am(mirrorOf(sel)),r-6),tdot=pt(am(day.verse),R+10);
-  const labs=[1,13,26,39].map(n=>{const [x,y]=pt(am(n),R+14);return `<text x="${x}" y="${y+4}" text-anchor="middle">${n}</text>`}).join('');
+  const labs=[1,13,26,39].filter(n=>n!==+day.verse).map(n=>{const [x,y]=pt(am(n),R+14);return `<text x="${x}" y="${y+4}" text-anchor="middle">${n}</text>`}).join('');
   return `<svg viewBox="0 0 ${W} ${W}" aria-label="The 52 verses of the Calendar of the Soul"><g filter="url(#wr)">${segs}</g>
     <line x1="${c}" y1="${c-r+4}" x2="${c}" y2="${c+r-4}" stroke="var(--rule)" stroke-width="1" stroke-dasharray="1 4"/>
     <text class="ax" x="${c}" y="${c-r+18}" text-anchor="middle">Easter</text><text class="ax" x="${c}" y="${c+r-10}" text-anchor="middle">Michaelmas</text>
@@ -732,7 +732,7 @@ function elementsHTML(day){
     ${li('Thinking:',p.thinking)}${li('Feeling:',p.feeling)}${li('Willing:',p.willing)}
     ${li('Wellbeing:',p.wellbeing)}${li('Nature:',p.nature)}${li('Evening review:',p.review)}${li('Meditation from 6 pm:',med)}</ul>`;
   const cards=[['Sky',part('Sky')],['Planets',part('Planets')+part('Planet notes','Planet notes')],['Galaxy',part('Galaxy')],
-    ['Season',part('Season')],['Plants',part('Plants')+part('Preparations','Preparations')+`<p class="src">Gardening? See the full <a href="https://mathistic.github.io/biodynamic-calendar/" target="_blank" rel="noopener">Biodynamic Calendar</a> for sowing, planting and the preparations.</p>`],['Bees',part('Bees')],
+    ['Season',part('Season')],['Plants',part('Plants')+part('Preparations','Preparations')+`<p class="src">Gardening? See the full <a href="https://biodynamic.pages.dev/" target="_blank" rel="noopener">Biodynamic Calendar</a> for sowing, planting and the preparations.</p>`],['Bees',part('Bees')],
     ['Animals',part('Animals')]].filter(c=>c[1].trim());
   const lec0=by('From the lectures');let lec=null;
   if(lec0){const g=lecGroups(lec0.html).filter(x=>!/People/.test(x.name));lec={html:g.map(x=>`<p><em>${esc(x.name)}</em></p>`+x.q.join('')).join('')}}
@@ -800,7 +800,7 @@ async function showDay(date){
   scrollTo(0,0);
 }
 
-const BIO='https://mathistic.github.io/biodynamic-calendar/';
+const BIO='https://biodynamic.pages.dev/';
 const gardenLine=()=>`<p class="garden">Sowing, planting and the Moon's days for the garden are in the <a href="${BIO}" target="_blank" rel="noopener">Biodynamic Calendar</a>.</p>`;
 const sunIn=d=>{const s=d.sections.find(x=>x.label.startsWith('Sky'));const m=s&&s.html.match(/Sun in <strong>([^<]+)/);const n=m?m[1].trim():'';return n==='Ophiuchus'?'Scorpio':n};
 const dm=s=>{const d=parse(s);return d.getDate()+' '+MONTHS[d.getMonth()].slice(0,3)};
